@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blazer — Dev Lua &amp; Java · Minecraft · Roblox · Discord</title>
+<meta name="description" content="Blazer — desenvolvedor de plugins e side-mods de Minecraft (Pixelmon), sistemas para Roblox, bots para Discord e skinmaker no BlockBench e Blender.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='300' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  :root{
+    --borda:#242424;
+    --borda2:#3a3a3a;
+    --txt:#eaeaea;
+    --cinza:#9d9d9d;
+    --cinza2:#5e5e5e;
+    --fundo1:#101010;
+    --fundo2:#050505;
+  }
+  body{
+    background:linear-gradient(180deg,#161616 0%,#0a0a0a 32%,#060606 62%,#131313 100%);
+    color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-weight:300;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#fff;color:#000}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a0a}
+  ::-webkit-scrollbar-thumb{background:#2c2c2c;border:2px solid #0a0a0a}
+  a{color:inherit}
+
+  /* ---------- topo ---------- */
+  .topo{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:16px clamp(18px,5vw,44px);
+    background:rgba(8,8,8,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--borda);
+  }
+  .marca{
+    font-size:15px;font-weight:200;letter-spacing:.38em;
+    color:#fff;text-decoration:none;
+  }
+  .marca span{color:var(--cinza2)}
+  .topo nav{display:flex;flex-wrap:wrap}
+  .topo nav a{
+    color:var(--cinza);text-decoration:none;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    margin-left:clamp(12px,3.2vw,28px);
+    transition:color .2s;
+  }
+  .topo nav a:first-child{margin-left:0}
+  .topo nav a:hover{color:#fff}
+
+  .container{max-width:920px;margin:0 auto;padding:0 clamp(18px,5vw,44px)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:clamp(64px,13vh,120px) 0 clamp(56px,10vw,90px);
+    text-align:center;
+  }
+  .avatar{
+    width:clamp(122px,30vw,168px);height:auto;
+    border-radius:50%;
+    border:1px solid var(--borda2);
+    display:block;margin:0 auto clamp(20px,4vw,30px);
+    filter:grayscale(1) contrast(1.05);
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--cinza2);margin-bottom:14px;
+  }
+  .nome{
+    font-size:clamp(2.9rem,11vw,5.4rem);
+    font-weight:200;letter-spacing:.22em;text-transform:uppercase;
+    line-height:1.1;
+    background:linear-gradient(180deg,#ffffff 15%,#5a5a5a 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    margin-bottom:18px;
+  }
+  .sub{
+    max-width:560px;margin:0 auto;
+    color:var(--cinza);font-size:clamp(.92rem,2.6vw,1.02rem);
+  }
+  .acoes{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+    margin-top:clamp(24px,5vw,36px);
+  }
+  .btn{
+    display:inline-block;padding:13px 26px;
+    border:1px solid var(--borda2);
+    color:#eaeaea;text-decoration:none;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    background:linear-gradient(180deg,#1d1d1d,#111);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn:hover{background:#fff;color:#000;border-color:#fff}
+  .tags{
+    list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;
+    margin-top:clamp(30px,6vw,46px);
+    font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cinza2);
+  }
+  .tags li::after{content:"/";margin-left:18px;color:#333}
+  .tags li:last-child::after{content:""}
+
+  /* ---------- seções ---------- */
+  section{border-top:1px solid var(--borda);padding:clamp(54px,9vw,96px) 0}
+  .rotulo{
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--cinza2);margin-bottom:14px;
+  }
+  h2{
+    font-size:clamp(1.55rem,4.6vw,2.3rem);
+    font-weight:200;letter-spacing:.06em;
+    margin-bottom:clamp(22px,4vw,34px);
+    color:#fff;
+  }
+  .sobre p{color:var(--cinza);margin-bottom:16px;max-width:720px}
+  .sobre p strong{color:#eaeaea;font-weight:400}
+
+  .fatos{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+    gap:14px;margin-top:clamp(26px,5vw,40px);
+  }
+  .fatos div{background:linear-gradient(180deg,#131313,#0c0c0c);border:1px solid var(--borda);padding:20px 18px}
+  .fatos h3{
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--cinza2);font-weight:400;margin-bottom:8px;
+  }
+  .fatos p{font-size:.9rem;color:#dcdcdc}
+
+  /* ---------- projetos ---------- */
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));
+    gap:14px;
+  }
+  .card{
+    display:flex;flex-direction:column;gap:10px;
+    border:1px solid var(--borda);
+    background:linear-gradient(180deg,#131313,#0c0c0c);
+    padding:22px 20px;
+    text-decoration:none;
+    transition:border-color .2s;
+  }
+  .card:hover{border-color:#6a6a6a}
+  .card-topo{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .card h3{font-size:1.02rem;font-weight:400;letter-spacing:.04em;color:#f2f2f2}
+  .selo{
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    padding:4px 9px;border:1px solid var(--borda2);white-space:nowrap;
+  }
+  .selo.pub{color:#fff;border-color:#e6e6e6}
+  .selo.priv{color:var(--cinza2);border-color:#2c2c2c}
+  .card p{font-size:.87rem;color:var(--cinza)}
+  .card-meta{margin-top:auto;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cinza2)}
+  .card-link .card-meta{color:var(--cinza)}
+  .nota{
+    margin-top:22px;font-size:.85rem;color:var(--cinza2);
+  }
+  .nota a{color:var(--cinza);text-decoration:underline;text-underline-offset:3px}
+  .nota a:hover{color:#fff}
+
+  /* ---------- skills ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    border:1px solid var(--borda);padding:9px 16px;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza);
+    background:linear-gradient(180deg,#141414,#0e0e0e);
+  }
+  .chip.destaque{color:#fff;border-color:#e6e6e6}
+
+  /* ---------- ajuda ---------- */
+  .ajuda{list-style:none}
+  .ajuda li{
+    display:flex;gap:18px;align-items:baseline;
+    padding:16px 0;border-bottom:1px solid var(--borda);
+  }
+  .ajuda li:first-child{border-top:1px solid var(--borda)}
+  .ajuda .num{font-size:11px;letter-spacing:.2em;color:var(--cinza2);flex-shrink:0}
+  .ajuda .txt{color:#dcdcdc;font-size:.95rem}
+  .ajuda .txt em{font-style:normal;color:var(--cinza2)}
+
+  /* ---------- contato ---------- */
+  .contato{text-align:center}
+  .contato .sub2{color:var(--cinza);max-width:520px;margin:0 auto 34px}
+  .linkao{
+    display:inline-block;
+    font-size:clamp(1.15rem,4.8vw,1.9rem);font-weight:200;letter-spacing:.1em;
+    color:#fff;text-decoration:none;
+    border-bottom:1px solid var(--borda2);
+    padding-bottom:8px;
+    transition:border-color .2s;
+  }
+  .linkao:hover{border-color:#fff}
+  .discord{
+    margin-top:26px;
+    display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+    background:transparent;border:1px solid var(--borda2);color:var(--txt);
+    padding:14px 24px;font-family:inherit;cursor:pointer;
+    transition:background .2s,border-color .2s;
+  }
+  .discord:hover{background:linear-gradient(180deg,#1d1d1d,#111);border-color:#6a6a6a}
+  .disc-label{
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--cinza2);border:1px solid var(--borda2);padding:4px 10px;
+  }
+  .disc-user{font-size:clamp(1rem,3.4vw,1.15rem);font-weight:300;letter-spacing:.1em;color:#fff}
+  .disc-hint{
+    width:100%;text-align:center;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza2);
+  }
+  .discord.copiado{border-color:#e6e6e6}
+  .discord.copiado .disc-hint{color:#fff}
+
+  footer{
+    border-top:1px solid var(--borda);
+    padding:26px clamp(18px,5vw,44px);
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#4a4a4a;
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:560px){
+    .topo{justify-content:center;text-align:center;padding-top:12px;padding-bottom:12px}
+    .topo nav{width:100%;justify-content:center;margin-top:6px}
+    .topo nav a{margin:0 10px}
+    .nome{letter-spacing:.14em}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#topo">BLAZER<span>_</span></a>
+  <nav aria-label="Navegação">
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#skills">Skills</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <div class="container hero" id="topo">
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Avatar de Blazer">
+    <p class="kicker">Desenvolvedor · Lua · Java · IA</p>
+    <h1 class="nome">Blazer</h1>
+    <p class="sub">Side-mods e plugins de Minecraft (Pixelmon), sistemas para Roblox, bots para Discord e skins feitas no BlockBench e Blender.</p>
+    <div class="acoes">
+      <a class="btn" href="https://github.com/yBLAZER" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="#projetos">Ver projetos</a>
+    </div>
+    <ul class="tags">
+      <li>Minecraft</li><li>Pixelmon</li><li>Roblox</li><li>Discord</li><li>Skins</li>
+    </ul>
+  </div>
+
+  <section id="sobre">
+    <div class="container sobre">
+      <p class="rotulo">01 — Sobre</p>
+      <h2>Código, lógica e criatividade.</h2>
+      <p>Meu nome é <strong>Blazer</strong>. Programo com auxílio de IA usando <strong>Lua e Java</strong>, e é em Minecraft que mais criei: desenvolvi <strong>side-mods para Pixelmon</strong> — como o sistema de trocas seguras <strong>SafeTrade</strong> — e vários plugins para servidores. No Roblox, também construí sistemas próprios por conta da comunidade.</p>
+      <p>Já estudei <strong>lógica de programação</strong> e, mesmo tendo dificuldade em construir código do zero, consigo auxiliar, rastrear e entender <strong>erros, bugs e logs</strong> — o que me torna útil em testes, revisão e suporte de qualquer projeto, meu ou de quem eu estiver ajudando.</p>
+      <p>Fora do código, sou <strong>skinmaker</strong>: crio skins no <strong>BlockBench</strong> e no <strong>Blender</strong>, onde atuo principalmente na parte de <strong>texturização</strong>. E para fechar o combo, estou <strong>graduando em Farmácia</strong>.</p>
+      <div class="fatos">
+        <div><h3>Formação</h3><p>Graduando em Farmácia</p></div>
+        <div><h3>Código</h3><p>Lua · Java · IA como ferramenta de dev</p></div>
+        <div><h3>3D &amp; Skins</h3><p>BlockBench · Blender (texturização)</p></div>
+        <div><h3>Ponto forte</h3><p>Lógica de programação &amp; análise de bugs/logs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="container">
+      <p class="rotulo">02 — Projetos</p>
+      <h2>Repositórios e sistemas.</h2>
+      <div class="cards">
+        <a class="card card-link" href="https://github.com/yBLAZER/BlazerJsonEmbed" target="_blank" rel="noopener">
+          <div class="card-topo"><span class="selo pub">Público</span><h3>BlazerJsonEmbed</h3></div>
+          <p>Gerador de JSON de embeds para bots do Discord — o único repositório liberado para uso de todo mundo.</p>
+          <span class="card-meta">HTML · abrir no GitHub →</span>
+        </a>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Side-mod</span><h3>SafeTrade</h3></div>
+          <p>Sistema de trocas seguras para servidores de Pixelmon, feito como side-mod de Minecraft.</p>
+          <span class="card-meta">Java · Pixelmon</span>
+        </div>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Privado</span><h3>EclipseChat</h3></div>
+          <p>Sistema de chat em plugin para Minecraft.</p>
+          <span class="card-meta">Java</span>
+        </div>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Privado</span><h3>BlazerTorneio</h3></div>
+          <p>Sistema de torneios em plugin para Minecraft.</p>
+          <span class="card-meta">Java</span>
+        </div>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Privado</span><h3>BlazerAdminSystem</h3></div>
+          <p>Sistema administrativo para servidores de Minecraft.</p>
+          <span class="card-meta">Java</span>
+        </div>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Privado</span><h3>BlazerBan</h3></div>
+          <p>Template de sistema de banimento em plugin.</p>
+          <span class="card-meta">Java · Template</span>
+        </div>
+        <div class="card">
+          <div class="card-topo"><span class="selo priv">Sistemas</span><h3>Roblox Systems</h3></div>
+          <p>Conjunto de sistemas criados para experiências dentro do Roblox.</p>
+          <span class="card-meta">Lua · Roblox Studio</span>
+        </div>
+      </div>
+      <p class="nota">Os repositórios marcados como <em>privado</em> não ficam visíveis no meu GitHub — se quiser saber mais sobre algum deles, me chama por lá: <a href="https://github.com/yBLAZER" target="_blank" rel="noopener">github.com/yBLAZER</a>.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <p class="rotulo">03 — Skills</p>
+      <h2>O que eu uso.</h2>
+      <div class="chips">
+        <span class="chip destaque">Java</span>
+        <span class="chip destaque">Lua</span>
+        <span class="chip">HTML</span>
+        <span class="chip">Roblox Studio</span>
+        <span class="chip">BlockBench</span>
+        <span class="chip">Blender · Texturização</span>
+        <span class="chip">Ferramentas de IA</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <span class="chip destaque">Lógica de programação</span>
+        <span class="chip">Debug · Erros &amp; Logs</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ajuda">
+    <div class="container">
+      <p class="rotulo">04 — Como posso ajudar</p>
+      <h2>O que eu faço pra você.</h2>
+      <ul class="ajuda">
+        <li><span class="num">01</span><span class="txt">Criação de <strong>bots para Discord</strong> <em>— incluindo embeds em JSON</em></span></li>
+        <li><span class="num">02</span><span class="txt"><strong>Plugins e side-mods de Minecraft</strong> <em>— Pixelmon incluso</em></span></li>
+        <li><span class="num">03</span><span class="txt"><strong>Launchers de Minecraft</strong></span></li>
+        <li><span class="num">04</span><span class="txt"><strong>Templates de sites</strong></span></li>
+        <li><span class="num">05</span><span class="txt">Auxílio em <strong>bugs, erros e logs</strong> <em>— rastrear, entender e corrigir</em></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <div class="container">
+      <p class="rotulo">05 — Contato</p>
+      <h2>Bora criar algo?</h2>
+      <p class="sub2">Seja plugin, bot, launcher, template ou skin — me chama por aqui:</p>
+      <a class="linkao" href="https://github.com/yBLAZER" target="_blank" rel="noopener">github.com/yBLAZER →</a>
+      <br>
+      <button class="discord" id="btnDiscord" type="button" aria-label="Copiar usuário do Discord">
+        <span class="disc-label">Discord</span>
+        <span class="disc-user">yblazer0381</span>
+        <span class="disc-hint" id="discHint">clique para copiar</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Blazer © 2026</span>
+  <span>Discord: yblazer0381</span>
+  <span>Preto · Branco · Cinza</span>
+</footer>
+
+<script>
+  const btnDiscord = document.getElementById('btnDiscord');
+  const discHint = document.getElementById('discHint');
+  btnDiscord.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('yblazer0381');
+      discHint.textContent = 'yblazer0381 copiado!';
+    } catch (e) {
+      discHint.textContent = 'copie manualmente: yblazer0381';
+    }
+    btnDiscord.classList.add('copiado');
+    setTimeout(() => {
+      discHint.textContent = 'clique para copiar';
+      btnDiscord.classList.remove('copiado');
+    }, 2500);
+  });
+</script>
+
+</body>
+</html>
