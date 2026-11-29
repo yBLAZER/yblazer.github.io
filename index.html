@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfólio Blazer</title>
-  <meta name="description" content="Blazer — Desenvolvedor de sistemas avançados para Roblox. Lua, gameplay systems, UI e integrações com IA.">
-  
-  <!-- Open Graph / Social Preview -->
-  <meta property="og:title" content="Blazer — Sistemas Roblox">
-  <meta property="og:description" content="Desenvolvedor de sistemas avançados para Roblox. Lua • Gameplay • UI • IA">
+  <title>Blazer — Roblox</title>
+  <meta name="description" content="Blazer — Desenvolvedor Roblox. Projetos: BlackHole (efeitos) e TopBar - Blazer (sistema de topbar minimalista).">
+
+  <meta property="og:title" content="Blazer — Roblox">
+  <meta property="og:description" content="BlackHole • TopBar - Blazer • Lua">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yblazer.github.io">
   <meta property="og:image" content="https://yblazer.github.io/images/avatar.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Blazer — Sistemas Roblox">
-  <meta name="twitter:description" content="Desenvolvedor de sistemas avançados para Roblox.">
+  <meta name="twitter:title" content="Blazer — Roblox">
+  <meta name="twitter:description" content="BlackHole • TopBar - Blazer • Lua">
   <meta name="twitter:image" content="https://yblazer.github.io/images/avatar.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100c18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='300' fill='%23a78bfa' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
@@ -30,7 +29,7 @@
       --cinza2:#66626f;
       --roxo:#8b5cf6;
       --roxo2:#b9a4fb;
-      --painel:rgba(14,11,20,.72);
+      --painel:rgba(14,11,20,.78);
     }
     body{
       background:linear-gradient(180deg,#15101f 0%,#09090b 38%,#08080a 68%,#130f1c 100%);
@@ -43,14 +42,14 @@
     ::selection{background:var(--roxo);color:#fff}
     a{color:inherit}
 
-    #teia{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75}
+    #teia{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
     .topo,main,footer{position:relative;z-index:1}
 
     .topo{
       position:sticky;top:0;z-index:20;
       display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
       padding:16px clamp(18px,5vw,44px);
-      background:rgba(9,9,11,.85);backdrop-filter:blur(10px);
+      background:rgba(9,9,11,.82);backdrop-filter:blur(10px);
       border-bottom:1px solid var(--borda);
     }
     .marca{font-size:14px;font-weight:300;letter-spacing:.34em;color:#fff;text-decoration:none}
@@ -88,30 +87,83 @@
     .btn:hover{border-color:var(--roxo);color:#fff;background:rgba(139,92,246,.18)}
     .btn.pri{border-color:var(--roxo);background:rgba(139,92,246,.22)}
 
-    section{border-top:1px solid var(--borda);padding:clamp(46px,8vw,80px) 0}
+    section{border-top:1px solid var(--borda);padding:clamp(46px,8vw,80px) 0;background:rgba(8,8,10,.35)}
     .rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--roxo);margin-bottom:10px}
     h2{font-size:clamp(1.4rem,4.2vw,2rem);font-weight:200;letter-spacing:.05em;color:#fff;margin-bottom:22px}
     .sobre p{color:var(--cinza);max-width:640px;margin-bottom:12px}
     .sobre strong{color:var(--txt);font-weight:400}
 
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-    .card{
-      display:flex;flex-direction:column;gap:10px;padding:0;
-      border:1px solid var(--borda);background:var(--painel);backdrop-filter:blur(6px);
-      text-decoration:none;transition:border-color .25s,transform .25s;
-      overflow:hidden;
+    /* Projeto */
+    .proj{border:1px solid var(--borda);background:var(--painel);backdrop-filter:blur(6px);overflow:hidden}
+    .proj-vis{
+      position:relative;width:100%;height:clamp(200px,38vw,300px);
+      border-bottom:1px solid var(--borda);overflow:hidden;background:#07050c;
+      display:flex;align-items:center;justify-content:center;
     }
-    .card:hover{border-color:var(--roxo);transform:translateY(-3px)}
-    .card-img{
-      width:100%;height:160px;object-fit:cover;background:#1a1525;
-      border-bottom:1px solid var(--borda);
+    .proj-body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
+    .selo{align-self:flex-start;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--roxo);color:var(--roxo2)}
+    .proj h3{font-size:1.25rem;font-weight:400;letter-spacing:.03em;color:#f4f4f8}
+    .proj p{font-size:.94rem;color:var(--cinza);line-height:1.6}
+    .proj strong{color:var(--txt);font-weight:400}
+    .meta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza2)}
+    .lista{list-style:none;display:grid;gap:6px;margin-top:4px}
+    .lista li{font-size:.9rem;color:var(--cinza);padding-left:16px;position:relative}
+    .lista li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--roxo)}
+
+    /* BlackHole (visual CSS + gif por cima) */
+    .bh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+    .bh-disk{
+      position:absolute;width:min(78%,420px);aspect-ratio:2.6/1;border-radius:50%;
+      background:radial-gradient(ellipse at center,transparent 28%,rgba(255,180,90,.0) 30%,rgba(255,170,80,.55) 40%,rgba(190,90,255,.45) 58%,transparent 72%);
+      filter:blur(5px);animation:gira 9s linear infinite;
     }
-    .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .selo{align-self:flex-start;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--borda2);color:var(--cinza2)}
-    .selo.destaque{color:var(--roxo2);border-color:var(--roxo)}
-    .card h3{font-size:1.05rem;font-weight:400;letter-spacing:.03em;color:#f4f4f8}
-    .card p{font-size:.88rem;color:var(--cinza);line-height:1.55}
-    .meta{margin-top:auto;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza2);padding-top:6px}
+    .bh-halo{
+      position:absolute;width:min(46%,200px);aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle,#000 52%,rgba(255,210,150,.9) 56%,rgba(139,92,246,.45) 66%,transparent 78%);
+      box-shadow:0 0 60px rgba(139,92,246,.5);
+    }
+    .bh-core{position:absolute;width:min(34%,150px);aspect-ratio:1;border-radius:50%;background:#000}
+    @keyframes gira{0%{transform:rotate(-4deg) scaleX(1)}50%{transform:rotate(4deg) scaleX(1.04)}100%{transform:rotate(-4deg) scaleX(1)}}
+    .proj-vis img.gif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+    /* TopBar mockup */
+    .galeria{display:grid;grid-template-columns:1fr;gap:1px;background:var(--borda);border-bottom:1px solid var(--borda)}
+    .galeria.dupla{grid-template-columns:repeat(2,1fr)}
+    .galeria figure{background:#07050c;position:relative;overflow:hidden}
+    .galeria img{display:block;width:100%;height:auto;object-fit:cover}
+    .galeria figcaption{
+      position:absolute;left:0;right:0;bottom:0;padding:8px 12px;
+      font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);
+      background:linear-gradient(0deg,rgba(8,8,10,.85),transparent);
+    }
+    @media (max-width:560px){.galeria.dupla{grid-template-columns:1fr}}
+    .tb-vis{background:linear-gradient(180deg,#0d1a2b 0%,#10243c 60%,#0a1424 100%);flex-direction:column;gap:26px}
+    .tb-bar{display:flex;align-items:center;gap:14px}
+    .tb-btn{
+      position:relative;width:46px;height:46px;border-radius:50%;
+      background:#1b1d22;border:0;color:#fff;display:flex;align-items:center;justify-content:center;
+      font-size:15px;cursor:pointer;transition:background .2s,transform .2s;font-family:inherit;
+    }
+    .tb-btn:hover{background:#2c2f36;transform:scale(1.06)}
+    .tb-btn .tip{
+      position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);
+      background:#14161a;color:#fff;font-size:11px;padding:4px 10px;border-radius:6px;white-space:nowrap;
+      opacity:0;pointer-events:none;transition:opacity .15s;letter-spacing:.04em;
+    }
+    .tb-btn:hover .tip{opacity:1}
+    .tb-pill{display:flex;align-items:center;gap:6px;height:46px;padding:0 10px;border-radius:23px;background:#1b1d22}
+    .tb-pill span{width:40px;height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+    .tb-pill .mic{position:relative;color:#e5e7eb}
+    .tb-pill .mic::after{content:"";position:absolute;width:2px;height:24px;background:#ef4444;transform:rotate(35deg)}
+    .tb-logo{width:18px;height:18px;border:2.5px solid #fff;border-radius:4px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+    .tb-logo::after{content:"";width:5px;height:5px;background:#fff;border-radius:1px}
+    .tb-dica{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6d8aad}
+
+    .arvore{
+      font-family:Consolas,"Courier New",monospace;font-size:.85rem;color:var(--cinza);
+      background:rgba(0,0,0,.35);border:1px solid var(--borda);padding:14px 18px;margin-top:6px;line-height:1.8;
+    }
+    .arvore b{color:var(--roxo2);font-weight:400}
 
     .chips{display:flex;flex-wrap:wrap;gap:8px}
     .chip{
@@ -119,14 +171,6 @@
       font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);
     }
     .chip.d{color:#fff;border-color:var(--roxo)}
-
-    .case{
-      border:1px solid var(--borda);background:var(--painel);
-      padding:22px 20px;margin-bottom:14px;
-    }
-    .case h3{font-size:1.1rem;font-weight:400;margin-bottom:8px;color:#f4f4f8}
-    .case p{color:var(--cinza);font-size:.92rem;margin-bottom:6px}
-    .case strong{color:var(--txt);font-weight:400}
 
     .contato{text-align:center}
     .linkao{
@@ -150,15 +194,15 @@
       border-top:1px solid var(--borda);padding:24px clamp(18px,5vw,44px);
       display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
       font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#524d5c;
-      background:rgba(9,9,11,.6);
+      background:rgba(9,9,11,.7);
     }
 
     @media (max-width:560px){
       .topo{justify-content:center;padding-top:12px;padding-bottom:12px}
       .topo nav{width:100%;display:flex;justify-content:center;margin-top:6px}
-      .topo nav a{margin:0 10px}
+      .topo nav a{margin:0 8px}
       .nome{letter-spacing:.14em}
-      .card-img{height:140px}
+      .tb-bar{gap:8px;transform:scale(.82)}
     }
   </style>
 </head>
@@ -170,7 +214,8 @@
   <a class="marca" href="#topo">BLAZER<span>_</span></a>
   <nav aria-label="Navegação">
     <a href="#sobre">Sobre</a>
-    <a href="#projetos">Projetos</a>
+    <a href="#blackhole">BlackHole</a>
+    <a href="#topbar">TopBar</a>
     <a href="#skills">Skills</a>
     <a href="#contato">Contato</a>
   </nav>
@@ -180,9 +225,10 @@
   <div class="container hero" id="topo">
     <img class="avatar" src="images/avatar.jpg" alt="Foto de Blazer">
     <h1 class="nome">Blazer</h1>
-    <p class="sub">Sistemas avançados para Roblox · Lua · Gameplay · UI · IA</p>
+    <p class="sub">Desenvolvedor Roblox · Lua · Efeitos · UI</p>
     <div class="acoes">
-      <a class="btn pri" href="#projetos">Projetos</a>
+      <a class="btn pri" href="#blackhole">BlackHole</a>
+      <a class="btn pri" href="#topbar">TopBar</a>
       <a class="btn" href="https://github.com/yBLAZER" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -190,111 +236,82 @@
   <section id="sobre">
     <div class="container sobre">
       <p class="rotulo">Sobre</p>
-      <h2>Código, lógica e sistemas complexos.</h2>
-      <p>Desenvolvo <strong>sistemas avançados para Roblox</strong> em Lua, com foco em gameplay, UI e performance. Trabalho com auxílio de IA para criar soluções mais rápidas e robustas.</p>
-      <p>Sei rastrear e entender <strong>bugs e logs</strong>. Atualmente meu foco é 100% em Roblox. Graduando em <strong>Farmácia</strong>.</p>
+      <h2>Meus trabalhos no Roblox.</h2>
+      <p>Desenvolvo no <strong>Roblox Studio</strong> usando <strong>Lua</strong>. Até agora, meus projetos são dois: o <strong>BlackHole</strong> e o <strong>TopBar - Blazer</strong>.</p>
+      <p>Sei rastrear e entender <strong>bugs e logs</strong>. Meu foco atual é 100% em Roblox. Graduando em <strong>Farmácia</strong>.</p>
     </div>
   </section>
 
-  <section id="projetos">
+  <!-- PROJETO 1 -->
+  <section id="blackhole">
     <div class="container">
-      <p class="rotulo">Projetos</p>
-      <h2>Sistemas que eu construo.</h2>
+      <p class="rotulo">Projeto 01</p>
+      <h2>BlackHole.</h2>
 
-      <div class="cards">
-        <!-- Card 1 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="Sistema de Summons / Gacha">
-          <div class="card-body">
-            <span class="selo destaque">Destaque</span>
-            <h3>Summons & Gacha System</h3>
-            <p>Sistema completo de invocações com pity, raridades, animações e efeitos visuais.</p>
-            <span class="meta">Lua · Roblox Studio</span>
+      <div class="proj">
+        <div class="proj-vis">
+          <div class="bh" aria-hidden="true">
+            <div class="bh-disk"></div>
+            <div class="bh-halo"></div>
+            <div class="bh-core"></div>
           </div>
+          <img class="gif" src="images/blackhole.gif" alt="BlackHole — buraco negro no Roblox" onerror="this.remove()">
         </div>
-
-        <!-- Card 2 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="ZoneAnimator">
-          <div class="card-body">
-            <span class="selo">Sistema</span>
-            <h3>ZoneAnimator</h3>
-            <p>Controle avançado de animações e transições por zona, com performance otimizada.</p>
-            <span class="meta">Lua · Performance</span>
-          </div>
+        <div class="galeria">
+          <figure>
+            <img src="images/blackhole-cena.png" alt="Cena base do BlackHole no Roblox Studio">
+            <figcaption>Cena base no Roblox Studio</figcaption>
+          </figure>
         </div>
-
-        <!-- Card 3 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="BattleScreenDirector">
-          <div class="card-body">
-            <span class="selo">Sistema</span>
-            <h3>BattleScreenDirector</h3>
-            <p>Diretor de cenas de batalha 360° com câmera dinâmica e sincronização de eventos.</p>
-            <span class="meta">Lua · Câmera & Eventos</span>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="PlayerSystem">
-          <div class="card-body">
-            <span class="selo">Core</span>
-            <h3>PlayerSystem</h3>
-            <p>Sistema central de jogador com data, estados, remotes e escalabilidade.</p>
-            <span class="meta">Lua · Arquitetura</span>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="Nametag & Topbar">
-          <div class="card-body">
-            <span class="selo">UI</span>
-            <h3>Nametag & TopbarPlus</h3>
-            <p>Painéis de nametag e topbar customizados, limpos e performáticos.</p>
-            <span class="meta">Lua · UI</span>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="card">
-          <img class="card-img" src="images/blackhole.gif" alt="Integração com IA">
-          <div class="card-body">
-            <span class="selo destaque">IA</span>
-            <h3>AI Integrations</h3>
-            <p>Integrações com modelos locais e APIs para agentes e sistemas inteligentes dentro do Roblox.</p>
-            <span class="meta">Lua · Node · IA</span>
-          </div>
+        <div class="proj-body">
+          <span class="selo">Efeitos</span>
+          <h3>BlackHole</h3>
+          <p>Criação básica do <strong>Buraco Negro</strong> e dos seus <strong>efeitos visuais</strong>, feitos no Roblox Studio.</p>
+          <ul class="lista">
+            <li>Criação base do buraco negro</li>
+            <li>Efeitos visuais do buraco negro</li>
+          </ul>
+          <span class="meta">Lua · Roblox Studio · Efeitos</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="cases">
+  <!-- PROJETO 2 -->
+  <section id="topbar">
     <div class="container">
-      <p class="rotulo">Cases</p>
-      <h2>Como eu penso os sistemas.</h2>
+      <p class="rotulo">Projeto 02</p>
+      <h2>TopBar - Blazer.</h2>
 
-      <div class="case">
-        <h3>Summons & Gacha</h3>
-        <p><strong>Problema:</strong> sistemas de gacha costumam ser confusos, sem pity claro e com animações pesadas.</p>
-        <p><strong>Solução:</strong> arquitetura modular com pity configurável, pool de raridades e animações otimizadas que não travam o cliente.</p>
-        <p><strong>Resultado:</strong> experiência fluida e previsível para o jogador, fácil de balancear.</p>
-      </div>
-
-      <div class="case">
-        <h3>ZoneAnimator</h3>
-        <p><strong>Problema:</strong> animações e transições por área costumam gerar lag e código bagunçado.</p>
-        <p><strong>Solução:</strong> sistema centralizado de zonas com controle fino de performance e prioridade de animações.</p>
-        <p><strong>Resultado:</strong> transições suaves mesmo em mapas maiores.</p>
-      </div>
-
-      <div class="case">
-        <h3>BattleScreenDirector</h3>
-        <p><strong>Problema:</strong> cenas de batalha estáticas e câmera engessada.</p>
-        <p><strong>Solução:</strong> diretor de cenas com suporte a 360°, sincronização de eventos e controle de câmera dinâmica.</p>
-        <p><strong>Resultado:</strong> batalhas mais cinematográficas e imersivas.</p>
+      <div class="proj">
+        <div class="galeria dupla">
+          <figure>
+            <img src="images/topbar-codes.png" alt="TopBar - Blazer: botão Codes">
+            <figcaption>Botão Codes</figcaption>
+          </figure>
+          <figure>
+            <img src="images/topbar-config.png" alt="TopBar - Blazer: botão Config">
+            <figcaption>Botão Config</figcaption>
+          </figure>
+        </div>
+        <div class="proj-body">
+          <span class="selo">UI · Sistema próprio</span>
+          <h3>TopBar - Blazer</h3>
+          <p>Sistema de topbar <strong>feito por mim</strong>, com funções parecidas com as do TopbarPlus, porém mais <strong>minimalista nas configurações</strong>.</p>
+          <ul class="lista">
+            <li>Botões personalizados (ex.: Codes e Config)</li>
+            <li>Visual limpo e minimalista</li>
+            <li>Estrutura organizada em módulos</li>
+          </ul>
+          <div class="arvore">
+            <b>TopbarSystem</b><br>
+            &nbsp;&nbsp;├ Client<br>
+            &nbsp;&nbsp;├ Config<br>
+            &nbsp;&nbsp;├ Themes<br>
+            &nbsp;&nbsp;└ Topbar
+          </div>
+          <span class="meta">Lua · UI · Roblox Studio</span>
+        </div>
       </div>
     </div>
   </section>
@@ -307,13 +324,10 @@
         <span class="chip d">Lua</span>
         <span class="chip d">Roblox Studio</span>
         <span class="chip d">Lógica de Programação</span>
+        <span class="chip">Efeitos Visuais</span>
+        <span class="chip">UI</span>
         <span class="chip">Debug · Erros & Logs</span>
-        <span class="chip">UI Systems</span>
-        <span class="chip">Remotes & Events</span>
-        <span class="chip">Performance</span>
-        <span class="chip">IA</span>
         <span class="chip">Git & GitHub</span>
-        <span class="chip">Node.js</span>
       </div>
     </div>
   </section>
@@ -344,119 +358,150 @@
     var btn = document.getElementById('btnDiscord'), hint = document.getElementById('discHint');
     if(!btn) return;
     btn.addEventListener('click', async function(){
-      try { 
-        await navigator.clipboard.writeText('yblazer0381'); 
-        hint.textContent = 'copiado!'; 
-      } catch(e){ 
-        hint.textContent = 'copie: yblazer0381'; 
-      }
+      try { await navigator.clipboard.writeText('yblazer0381'); hint.textContent = 'copiado!'; }
+      catch(e){ hint.textContent = 'copie: yblazer0381'; }
       btn.classList.add('ok');
-      setTimeout(function(){ 
-        hint.textContent = 'clique para copiar'; 
-        btn.classList.remove('ok'); 
-      }, 2200);
+      setTimeout(function(){ hint.textContent = 'clique para copiar'; btn.classList.remove('ok'); }, 2200);
     });
   })();
 
-  // Teia — versão otimizada
+  // TEIAS — cobrem o fundo inteiro (teia central gigante + teias nos cantos)
   (function(){
     var cv = document.getElementById('teia'), ctx = cv.getContext('2d');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var isMobile = window.innerWidth < 700;
+    var W, H, webs = [], isMobile = innerWidth < 700;
+    var BUILD = 7.5;
 
-    var N = isMobile ? 10 : 14;
-    var RINGS = isMobile ? 7 : 11;
-    var BUILD = 7, HOLD = 2.2, BREAK = 3.2, GAP = 1.2;
-    var CYCLE = BUILD + HOLD + BREAK + GAP;
-    var W, H, cx, cy, R, els = [], grd;
-
-    function rng(seed){ var s = seed; return function(){ s = (s * 16807) % 2147483647; return s / 2147483647; }; }
     function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function ease(p){ return 1 - Math.pow(1 - p, 3); }
+    function rng(seed){ var s = seed; return function(){ s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+
+    function makeWeb(cx, cy, R, N, rings, seed, delay, alpha){
+      var r = rng(seed), ang = [], rj = [], i;
+      var rot = r() * Math.PI * 2;
+      for (i = 0; i < N; i++){
+        ang.push(rot + i / N * Math.PI * 2 + (r() - 0.5) * 0.09);
+        rj.push(1 + (r() - 0.5) * 0.05);
+      }
+      var dew = [];
+      for (i = 0; i < 18; i++) dew.push({ i: Math.floor(r() * N), k: 2 + Math.floor(r() * (rings - 2)), s: 0.8 + r() * 1.4 });
+      return { cx: cx, cy: cy, R: R, N: N, rings: rings, ang: ang, rj: rj, dew: dew, delay: delay, alpha: alpha, seed: seed };
+    }
 
     function setup(){
       var dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
       W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cx = W / 2; cy = H / 2;
-      R = Math.min(Math.max(W, H) * 0.52, isMobile ? 420 : 580);
-
-      grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-      grd.addColorStop(0, 'rgba(196,181,253,.7)');
-      grd.addColorStop(0.55, 'rgba(139,92,246,.38)');
-      grd.addColorStop(1, 'rgba(150,150,165,.22)');
-
-      var r = rng(11), ang = [], i, k;
-      els = [];
-      for (i = 0; i < N; i++) ang.push(i / N * Math.PI * 2 + (r() - 0.5) * 0.1);
-
-      for (i = 0; i < N; i++) {
-        var L = R * (1.03 + r() * 0.08);
-        els.push({ s: true, x1: cx + Math.cos(ang[i]) * L, y1: cy + Math.sin(ang[i]) * L, x2: cx, y2: cy,
-                   start: i * 0.06, dur: 1.35, bk: r() * 2.4, cut: r() < 0.5, w: isMobile ? 0.9 : 1.05 });
-      }
-      for (k = 0; k < RINGS; k++) {
-        var rad = R * 0.06 + R * 0.94 * Math.pow(1 - k / RINGS, 1.4);
-        for (i = 0; i < N; i++) {
-          var a1 = ang[i], a2 = ang[(i + 1) % N] + (i === N - 1 ? Math.PI * 2 : 0);
-          var x1 = cx + Math.cos(a1) * rad, y1 = cy + Math.sin(a1) * rad;
-          var x2 = cx + Math.cos(a2) * rad, y2 = cy + Math.sin(a2) * rad;
-          var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-          els.push({ s: false, x1: x1, y1: y1, x2: x2, y2: y2,
-                     qx: mx + (cx - mx) * 0.12, qy: my + (cy - my) * 0.12,
-                     start: 1.5 + k * 0.35 + i * 0.025, dur: 0.7, bk: r() * 2.4, cut: r() < 0.5, w: isMobile ? 0.65 : 0.75 });
-        }
-      }
+      var diag = Math.hypot(W, H);
+      var N = isMobile ? 16 : 24, rings = isMobile ? 16 : 24;
+      webs = [
+        makeWeb(W * 0.5, H * 0.5, diag * 0.56, N, rings, 11, 0, 1),
+        makeWeb(0, 0, Math.max(W, H) * 0.62, isMobile ? 12 : 18, isMobile ? 10 : 15, 23, 1.2, 0.85),
+        makeWeb(W, H, Math.max(W, H) * 0.62, isMobile ? 12 : 18, isMobile ? 10 : 15, 37, 2.0, 0.85),
+        makeWeb(W, 0, Math.max(W, H) * 0.36, isMobile ? 10 : 14, isMobile ? 8 : 11, 41, 2.8, 0.7),
+        makeWeb(0, H, Math.max(W, H) * 0.36, isMobile ? 10 : 14, isMobile ? 8 : 11, 53, 3.4, 0.7)
+      ];
     }
 
-    function pt(e, u){
-      if (e.s) return [e.x1 + (e.x2 - e.x1) * u, e.y1 + (e.y2 - e.y1) * u];
-      var m = 1 - u;
-      return [m * m * e.x1 + 2 * m * u * e.qx + u * u * e.x2, m * m * e.y1 + 2 * m * u * e.qy + u * u * e.y2];
+    function ringRad(w, k){
+      return w.R * (0.035 + 0.965 * Math.pow((k + 1) / w.rings, 1.3));
     }
 
-    function draw(t){
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = grd;
-      ctx.lineCap = 'round';
-      var tb = t - (BUILD + HOLD);
-      for (var n = 0; n < els.length; n++) {
-        var e = els[n];
-        var p = t >= BUILD ? 1 : clamp((t - e.start) / e.dur);
+    function drawWeb(w, t, tm){
+      var tt = Math.max(0, t - w.delay);
+      var N = w.N, i, k;
+      var sway = 0.004;
+
+      function P(i, rad, k){
+        var a = w.ang[i] + Math.sin(tm * 0.35 + i * 1.7 + w.seed) * 0.0025;
+        var rr = rad * w.rj[i] * (1 + sway * Math.sin(tm * 0.5 + i * 1.3 + k * 0.4 + w.seed));
+        return [w.cx + Math.cos(a) * rr, w.cy + Math.sin(a) * rr];
+      }
+
+      // fios radiais
+      for (i = 0; i < N; i++){
+        var p = ease(clamp((tt - i * 0.04) / 1.4));
         if (p <= 0) continue;
-        p = 1 - Math.pow(1 - p, 3);
-        var b = tb > 0 ? clamp((tb - e.bk) / 0.85) : 0;
-        if (b >= 1) continue;
-        var u0 = 0, u1 = p;
-        if (b > 0) { if (e.cut) u1 = p * (1 - b); else u0 = p * b; }
-        if (u1 - u0 <= 0.001) continue;
-        var dy = b * b * 24;
-        ctx.globalAlpha = 1 - b * 0.88;
-        ctx.lineWidth = e.w;
+        var e = P(i, w.R * p, w.rings);
+        ctx.globalAlpha = 0.55 * w.alpha;
+        ctx.lineWidth = i % 4 === 0 ? 1.15 : 0.8;
+        ctx.strokeStyle = 'rgba(205,190,255,1)';
         ctx.beginPath();
-        var steps = e.s ? 1 : (isMobile ? 4 : 6), q = pt(e, u0);
-        ctx.moveTo(q[0], q[1] + dy);
-        for (var s = 1; s <= steps; s++) {
-          q = pt(e, u0 + (u1 - u0) * s / steps);
-          ctx.lineTo(q[0], q[1] + dy);
+        ctx.moveTo(w.cx, w.cy);
+        ctx.lineTo(e[0], e[1]);
+        ctx.stroke();
+      }
+
+      // fios em espiral/anéis com curvatura (caem para o centro, como seda real)
+      for (k = 0; k < w.rings; k++){
+        var pk = clamp((tt - 1.1 - k * 0.2) / 0.9);
+        if (pk <= 0) continue;
+        pk = ease(pk);
+        var rad = ringRad(w, k);
+        var depth = 1 - k / w.rings;
+        var cnt = Math.max(1, Math.floor(N * pk + 0.0001));
+        var frac = N * pk - Math.floor(N * pk);
+        ctx.lineWidth = 0.55 + depth * 0.35;
+        ctx.strokeStyle = (k % 5 === 0) ? 'rgba(220,205,255,1)' : 'rgba(165,140,235,1)';
+        ctx.globalAlpha = (0.30 + 0.28 * (k / w.rings)) * w.alpha;
+        ctx.beginPath();
+        for (i = 0; i < N; i++){
+          if (i > cnt) break;
+          var j = (i + 1) % N;
+          var a = P(i, rad, k), b = P(j, rad, k);
+          var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          var sag = 0.16;
+          var qx = mx + (w.cx - mx) * sag, qy = my + (w.cy - my) * sag;
+          if (i === cnt){
+            if (frac <= 0) break;
+            b = [a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac];
+            qx = a[0] + (qx - a[0]) * frac; qy = a[1] + (qy - a[1]) * frac;
+          }
+          ctx.moveTo(a[0], a[1]);
+          ctx.quadraticCurveTo(qx, qy, b[0], b[1]);
         }
         ctx.stroke();
       }
+
+      // gotinhas de orvalho
+      if (tt > 4){
+        var da = clamp((tt - 4) / 1.5);
+        for (var d = 0; d < w.dew.length; d++){
+          var dw = w.dew[d];
+          var pp = P(dw.i, ringRad(w, dw.k), dw.k);
+          if (pp[0] < -10 || pp[0] > W + 10 || pp[1] < -10 || pp[1] > H + 10) continue;
+          var tw = 0.5 + 0.5 * Math.sin(tm * 1.2 + d * 2.1);
+          ctx.globalAlpha = (0.25 + 0.35 * tw) * da * w.alpha;
+          ctx.fillStyle = 'rgba(230,220,255,1)';
+          ctx.beginPath();
+          ctx.arc(pp[0], pp[1], dw.s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function draw(t, tm){
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (var n = 0; n < webs.length; n++) drawWeb(webs[n], t, tm);
       ctx.globalAlpha = 1;
     }
 
     setup();
-    window.addEventListener('resize', function(){ 
-      isMobile = window.innerWidth < 700;
-      setup(); 
-      if (reduce) draw(BUILD); 
+    window.addEventListener('resize', function(){
+      isMobile = innerWidth < 700;
+      setup();
+      if (reduce) draw(BUILD + 10, 0);
     });
 
-    if (reduce) { draw(BUILD); return; }
+    if (reduce){ draw(BUILD + 10, 0); return; }
 
     var t0 = performance.now();
     (function loop(now){
-      draw(((now - t0) / 1000) % CYCLE);
+      var s = (now - t0) / 1000;
+      draw(s, s);
       requestAnimationFrame(loop);
     })(t0);
   })();
