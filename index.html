@@ -89,7 +89,6 @@
 
     section{border-top:1px solid var(--borda);padding:clamp(52px,9vw,90px) 0;background:rgba(8,8,10,.35)}
 
-    /* ── Section head numerada ── */
     .sec-head{display:flex;align-items:flex-start;gap:clamp(12px,3vw,20px);margin-bottom:30px}
     .sec-num{
       font-size:10px;letter-spacing:.2em;color:var(--roxo);
@@ -103,7 +102,6 @@
     .rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--roxo);margin-bottom:10px}
     h2{font-size:clamp(1.4rem,4.2vw,2rem);font-weight:200;letter-spacing:.05em;color:#fff;margin-bottom:22px}
 
-    /* ── Sobre ── */
     .sobre p{color:var(--cinza);max-width:640px;margin-bottom:12px}
     .sobre strong{color:var(--txt);font-weight:400}
     .sobre-grid{
@@ -114,7 +112,6 @@
     .sobre-k{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza2)}
     .sobre-v{font-size:.92rem;color:var(--txt);font-weight:400;letter-spacing:.02em}
 
-    /* ── Projeto ── */
     .proj{border:1px solid var(--borda);background:var(--painel);backdrop-filter:blur(6px);overflow:hidden}
     .proj-vis{
       position:relative;width:100%;height:clamp(200px,38vw,300px);
@@ -130,7 +127,6 @@
     .lista li{font-size:.9rem;color:var(--cinza);padding-left:16px;position:relative}
     .lista li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--roxo)}
 
-    /* Tags de tech dentro do card */
     .proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
     .ptag{
       font-size:9px;letter-spacing:.16em;text-transform:uppercase;
@@ -139,7 +135,6 @@
     }
     .ptag.hi{border-color:rgba(139,92,246,.55);color:var(--roxo2);background:rgba(139,92,246,.1)}
 
-    /* BlackHole (visual CSS + gif por cima) */
     .bh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
     .bh-disk{
       position:absolute;width:min(78%,420px);aspect-ratio:2.6/1;border-radius:50%;
@@ -155,7 +150,6 @@
     @keyframes gira{0%{transform:rotate(-4deg) scaleX(1)}50%{transform:rotate(4deg) scaleX(1.04)}100%{transform:rotate(-4deg) scaleX(1)}}
     .proj-vis img.gif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-    /* TopBar mockup */
     .galeria{display:grid;grid-template-columns:1fr;gap:1px;background:var(--borda);border-bottom:1px solid var(--borda)}
     .galeria.dupla{grid-template-columns:repeat(2,1fr)}
     .galeria figure{background:#07050c;position:relative;overflow:hidden}
@@ -198,7 +192,6 @@
     .arvore-img img{width:172px;max-width:100%;height:auto;border:1px solid var(--borda)}
     .arvore-img span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza2)}
 
-    /* ── Skills ── */
     .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
     .skill-group{border:1px solid var(--borda);background:var(--painel);padding:16px 18px;backdrop-filter:blur(6px)}
     .skill-title{
@@ -215,7 +208,6 @@
     }
     .chip.d{color:#fff;border-color:var(--roxo)}
 
-    /* ── Contato ── */
     .contato{text-align:center}
     .linkao{
       display:inline-block;font-size:clamp(1.1rem,4.6vw,1.7rem);font-weight:200;letter-spacing:.08em;
@@ -280,7 +272,6 @@
     </div>
   </div>
 
-  <!-- 01 — SOBRE -->
   <section id="sobre">
     <div class="container">
       <div class="sec-head">
@@ -303,7 +294,6 @@
     </div>
   </section>
 
-  <!-- 02 — PROJETO 01 -->
   <section id="blackhole">
     <div class="container">
       <div class="sec-head">
@@ -340,7 +330,6 @@
     </div>
   </section>
 
-  <!-- 03 — PROJETO 02 -->
   <section id="topbar">
     <div class="container">
       <div class="sec-head">
@@ -386,7 +375,6 @@
     </div>
   </section>
 
-  <!-- 04 — SKILLS -->
   <section id="skills">
     <div class="container">
       <div class="sec-head">
@@ -432,7 +420,6 @@
     </div>
   </section>
 
-  <!-- 05 — CONTATO -->
   <section id="contato" class="contato">
     <div class="container">
       <p class="rotulo">Contato</p>
@@ -466,7 +453,7 @@
     });
   })();
 
-  // TEIAS — ciclo A: constrói → desfaz e morre | ciclo B: constrói → aranha atravessa e cai, teia quebra junto
+  // TEIAS — versão reduzida: 3 teias (centro + 2 cantos), densidade menor
   (function(){
     var cv = document.getElementById('teia'), ctx = cv.getContext('2d');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -491,7 +478,7 @@
         rj.push(1 + (r() - 0.5) * 0.05);
       }
       var dew = [];
-      for (i = 0; i < 18; i++) dew.push({ i: Math.floor(r() * N), k: 2 + Math.floor(r() * (rings - 2)), s: 0.8 + r() * 1.4 });
+      for (i = 0; i < 12; i++) dew.push({ i: Math.floor(r() * N), k: 2 + Math.floor(r() * (rings - 2)), s: 0.8 + r() * 1.4 });
       return { cx: cx, cy: cy, R: R, N: N, rings: rings, ang: ang, rj: rj, dew: dew, delay: delay, alpha: alpha, seed: seed };
     }
 
@@ -501,13 +488,11 @@
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       diag = Math.hypot(W, H);
-      var N = isMobile ? 16 : 24, rings = isMobile ? 16 : 24;
+      var N = isMobile ? 14 : 20, rings = isMobile ? 12 : 18;
       webs = [
-        makeWeb(W * 0.5, H * 0.5, diag * 0.56, N, rings, 11, 0, 1),
-        makeWeb(0, 0, Math.max(W, H) * 0.62, isMobile ? 12 : 18, isMobile ? 10 : 15, 23, 1.2, 0.85),
-        makeWeb(W, H, Math.max(W, H) * 0.62, isMobile ? 12 : 18, isMobile ? 10 : 15, 37, 2.0, 0.85),
-        makeWeb(W, 0, Math.max(W, H) * 0.36, isMobile ? 10 : 14, isMobile ? 8 : 11, 41, 2.8, 0.7),
-        makeWeb(0, H, Math.max(W, H) * 0.36, isMobile ? 10 : 14, isMobile ? 8 : 11, 53, 3.4, 0.7)
+        makeWeb(W * 0.5, H * 0.5, diag * 0.50, N, rings, 11, 0, 1),
+        makeWeb(0, 0, Math.max(W, H) * 0.40, isMobile ? 10 : 14, isMobile ? 8 : 11, 23, 1.6, 0.55),
+        makeWeb(W, H, Math.max(W, H) * 0.40, isMobile ? 10 : 14, isMobile ? 8 : 11, 37, 2.6, 0.55)
       ];
     }
 
