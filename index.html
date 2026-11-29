@@ -165,6 +165,10 @@
     }
     .arvore b{color:var(--roxo2);font-weight:400}
 
+    .arvore-img{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:6px}
+    .arvore-img img{width:172px;max-width:100%;height:auto;border:1px solid var(--borda)}
+    .arvore-img span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza2)}
+
     .chips{display:flex;flex-wrap:wrap;gap:8px}
     .chip{
       padding:8px 14px;border:1px solid var(--borda);background:var(--painel);
@@ -249,18 +253,10 @@
       <h2>BlackHole.</h2>
 
       <div class="proj">
-        <div class="proj-vis">
-          <div class="bh" aria-hidden="true">
-            <div class="bh-disk"></div>
-            <div class="bh-halo"></div>
-            <div class="bh-core"></div>
-          </div>
-          <img class="gif" src="images/blackhole.gif" alt="BlackHole — buraco negro no Roblox" onerror="this.remove()">
-        </div>
         <div class="galeria">
           <figure>
-            <img src="images/blackhole-cena.png" alt="Cena base do BlackHole no Roblox Studio">
-            <figcaption>Cena base no Roblox Studio</figcaption>
+            <img src="images/blackhole.gif" alt="BlackHole — buraco negro no Roblox Studio">
+            <figcaption>BlackHole no Roblox Studio</figcaption>
           </figure>
         </div>
         <div class="proj-body">
@@ -303,12 +299,9 @@
             <li>Visual limpo e minimalista</li>
             <li>Estrutura organizada em módulos</li>
           </ul>
-          <div class="arvore">
-            <b>TopbarSystem</b><br>
-            &nbsp;&nbsp;├ Client<br>
-            &nbsp;&nbsp;├ Config<br>
-            &nbsp;&nbsp;├ Themes<br>
-            &nbsp;&nbsp;└ Topbar
+          <div class="arvore-img">
+            <img src="images/topbar-pasta.png" alt="Pasta TopbarSystem: Client, Config, Themes, Topbar">
+            <span>Estrutura da pasta no Roblox Studio</span>
           </div>
           <span class="meta">Lua · UI · Roblox Studio</span>
         </div>
@@ -365,16 +358,22 @@
     });
   })();
 
-  // TEIAS — cobrem o fundo inteiro (teia central gigante + teias nos cantos)
+  // TEIAS — ciclo A: constrói → desfaz e morre | ciclo B: constrói → aranha atravessa e cai, teia quebra junto
   (function(){
     var cv = document.getElementById('teia'), ctx = cv.getContext('2d');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var W, H, webs = [], isMobile = innerWidth < 700;
-    var BUILD = 7.5;
+    var W, H, diag, webs = [], isMobile = innerWidth < 700, shake = 0;
+
+    var MODE0 = { breakAt: 10.0, total: 17.0 };
+    var SP = { start: 8.6, walk: 4.3, pause: 0.8 };
+    SP.drop = SP.start + SP.walk + SP.pause;
+    var MODE1 = { breakAt: SP.drop, total: 20.0 };
+    var SP_TARGETS = [-2.35, -0.8, 0.9, 2.3];
 
     function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
     function ease(p){ return 1 - Math.pow(1 - p, 3); }
     function rng(seed){ var s = seed; return function(){ s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+    function hsh(a, b, c){ var x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); }
 
     function makeWeb(cx, cy, R, N, rings, seed, delay, alpha){
       var r = rng(seed), ang = [], rj = [], i;
@@ -393,7 +392,7 @@
       W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var diag = Math.hypot(W, H);
+      diag = Math.hypot(W, H);
       var N = isMobile ? 16 : 24, rings = isMobile ? 16 : 24;
       webs = [
         makeWeb(W * 0.5, H * 0.5, diag * 0.56, N, rings, 11, 0, 1),
@@ -404,88 +403,195 @@
       ];
     }
 
-    function ringRad(w, k){
-      return w.R * (0.035 + 0.965 * Math.pow((k + 1) / w.rings, 1.3));
+    function ringRad(w, k){ return w.R * (0.035 + 0.965 * Math.pow((k + 1) / w.rings, 1.3)); }
+
+    function webPoint(w, i, rad, k, tm){
+      var a = w.ang[i] + Math.sin(tm * 0.35 + i * 1.7 + w.seed) * 0.0025 * (1 + shake * 2);
+      var rr = rad * w.rj[i] * (1 + 0.004 * (1 + shake * 3) * Math.sin(tm * (0.5 + shake * 2.5) + i * 1.3 + k * 0.4 + w.seed));
+      return [w.cx + Math.cos(a) * rr, w.cy + Math.sin(a) * rr];
+    }
+    function qp(a, q, b, u){
+      var m = 1 - u;
+      return [m * m * a[0] + 2 * m * u * q[0] + u * u * b[0], m * m * a[1] + 2 * m * u * q[1] + u * u * b[1]];
     }
 
-    function drawWeb(w, t, tm){
+    // progresso de quebra de um fio: 0 inteiro, 1 sumiu
+    function bprog(w, k, i, tb, mode){
+      if (tb <= 0) return 0;
+      var h = hsh(w.seed, k, i), bk;
+      if (mode === 0){
+        bk = h * 4.5 + w.delay * 0.15;
+      } else {
+        var rr = k < 0 ? w.R * 0.25 : ringRad(w, k);
+        var mx = w.cx + Math.cos(w.ang[i]) * rr, my = w.cy + Math.sin(w.ang[i]) * rr;
+        var d = Math.hypot(mx - W / 2, my - H / 2);
+        bk = d / (diag * 0.62) * 2.8 + h * 0.45;
+      }
+      return clamp((tb - bk) / 1.0);
+    }
+
+    function drawWeb(w, t, tm, tb, mode){
       var tt = Math.max(0, t - w.delay);
       var N = w.N, i, k;
-      var sway = 0.004;
 
-      function P(i, rad, k){
-        var a = w.ang[i] + Math.sin(tm * 0.35 + i * 1.7 + w.seed) * 0.0025;
-        var rr = rad * w.rj[i] * (1 + sway * Math.sin(tm * 0.5 + i * 1.3 + k * 0.4 + w.seed));
-        return [w.cx + Math.cos(a) * rr, w.cy + Math.sin(a) * rr];
-      }
-
-      // fios radiais
       for (i = 0; i < N; i++){
         var p = ease(clamp((tt - i * 0.04) / 1.4));
         if (p <= 0) continue;
-        var e = P(i, w.R * p, w.rings);
-        ctx.globalAlpha = 0.55 * w.alpha;
+        var b = bprog(w, -1, i, tb, mode);
+        if (b >= 1) continue;
+        var h = hsh(w.seed, -1, i), u0 = 0, u1 = p;
+        if (b > 0){ if (h > 0.5) u1 = p * (1 - b); else u0 = p * b; }
+        if (u1 - u0 <= 0.002) continue;
+        var s0 = webPoint(w, i, w.R * u0, w.rings, tm), s1 = webPoint(w, i, w.R * u1, w.rings, tm);
+        var dy = b * b * (40 + 60 * h), dx = (h - 0.5) * b * 30;
+        ctx.globalAlpha = 0.55 * w.alpha * (1 - b * 0.9);
         ctx.lineWidth = i % 4 === 0 ? 1.15 : 0.8;
         ctx.strokeStyle = 'rgba(205,190,255,1)';
         ctx.beginPath();
-        ctx.moveTo(w.cx, w.cy);
-        ctx.lineTo(e[0], e[1]);
+        ctx.moveTo(s0[0] + dx, s0[1] + dy);
+        ctx.lineTo(s1[0] + dx, s1[1] + dy);
         ctx.stroke();
       }
 
-      // fios em espiral/anéis com curvatura (caem para o centro, como seda real)
       for (k = 0; k < w.rings; k++){
         var pk = clamp((tt - 1.1 - k * 0.2) / 0.9);
         if (pk <= 0) continue;
         pk = ease(pk);
-        var rad = ringRad(w, k);
-        var depth = 1 - k / w.rings;
-        var cnt = Math.max(1, Math.floor(N * pk + 0.0001));
-        var frac = N * pk - Math.floor(N * pk);
+        var rad = ringRad(w, k), depth = 1 - k / w.rings;
+        var cnt = Math.floor(N * pk + 0.0001), frac = N * pk - Math.floor(N * pk + 0.0001);
+        var al = (0.30 + 0.28 * (k / w.rings)) * w.alpha;
         ctx.lineWidth = 0.55 + depth * 0.35;
         ctx.strokeStyle = (k % 5 === 0) ? 'rgba(220,205,255,1)' : 'rgba(165,140,235,1)';
-        ctx.globalAlpha = (0.30 + 0.28 * (k / w.rings)) * w.alpha;
+        ctx.globalAlpha = al;
         ctx.beginPath();
+        var broken = [];
         for (i = 0; i < N; i++){
           if (i > cnt) break;
-          var j = (i + 1) % N;
-          var a = P(i, rad, k), b = P(j, rad, k);
-          var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-          var sag = 0.16;
-          var qx = mx + (w.cx - mx) * sag, qy = my + (w.cy - my) * sag;
+          var j = (i + 1) % N, A = webPoint(w, i, rad, k, tm), B = webPoint(w, j, rad, k, tm);
+          var mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+          var Q = [mx + (w.cx - mx) * 0.16, my + (w.cy - my) * 0.16];
           if (i === cnt){
             if (frac <= 0) break;
-            b = [a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac];
-            qx = a[0] + (qx - a[0]) * frac; qy = a[1] + (qy - a[1]) * frac;
+            B = [A[0] + (B[0] - A[0]) * frac, A[1] + (B[1] - A[1]) * frac];
+            Q = [A[0] + (Q[0] - A[0]) * frac, A[1] + (Q[1] - A[1]) * frac];
           }
-          ctx.moveTo(a[0], a[1]);
-          ctx.quadraticCurveTo(qx, qy, b[0], b[1]);
+          var bb = bprog(w, k, i, tb, mode);
+          if (bb > 0){ broken.push([A, Q, B, bb, i]); continue; }
+          ctx.moveTo(A[0], A[1]);
+          ctx.quadraticCurveTo(Q[0], Q[1], B[0], B[1]);
         }
         ctx.stroke();
+
+        for (var m = 0; m < broken.length; m++){
+          var e = broken[m], eb = e[3];
+          if (eb >= 1) continue;
+          var eh = hsh(w.seed, k, e[4]), a0 = 0, a1 = 1;
+          if (eh > 0.5) a1 = 1 - eb; else a0 = eb;
+          if (a1 - a0 < 0.01) continue;
+          var ey = eb * eb * (40 + 70 * eh), ex = (eh - 0.5) * eb * 28;
+          ctx.globalAlpha = al * (1 - eb * 0.9);
+          ctx.beginPath();
+          for (var st = 0; st <= 5; st++){
+            var pt = qp(e[0], e[1], e[2], a0 + (a1 - a0) * st / 5);
+            if (st === 0) ctx.moveTo(pt[0] + ex, pt[1] + ey); else ctx.lineTo(pt[0] + ex, pt[1] + ey);
+          }
+          ctx.stroke();
+        }
       }
 
-      // gotinhas de orvalho
       if (tt > 4){
         var da = clamp((tt - 4) / 1.5);
         for (var d = 0; d < w.dew.length; d++){
           var dw = w.dew[d];
-          var pp = P(dw.i, ringRad(w, dw.k), dw.k);
-          if (pp[0] < -10 || pp[0] > W + 10 || pp[1] < -10 || pp[1] > H + 10) continue;
+          var bd = bprog(w, dw.k, dw.i, tb, mode);
+          if (bd >= 1) continue;
+          var pp = webPoint(w, dw.i, ringRad(w, dw.k), dw.k, tm);
+          var dyy = bd * bd * (40 + 70 * hsh(w.seed, dw.k, dw.i));
+          if (pp[0] < -10 || pp[0] > W + 10 || pp[1] + dyy < -10 || pp[1] + dyy > H + 10) continue;
           var tw = 0.5 + 0.5 * Math.sin(tm * 1.2 + d * 2.1);
-          ctx.globalAlpha = (0.25 + 0.35 * tw) * da * w.alpha;
+          ctx.globalAlpha = (0.25 + 0.35 * tw) * da * w.alpha * (1 - bd);
           ctx.fillStyle = 'rgba(230,220,255,1)';
           ctx.beginPath();
-          ctx.arc(pp[0], pp[1], dw.s, 0, Math.PI * 2);
+          ctx.arc(pp[0], pp[1] + dyy, dw.s, 0, Math.PI * 2);
           ctx.fill();
         }
       }
     }
 
-    function draw(t, tm){
+    // ARANHA (cabeça aponta para +x local)
+    function drawSpider(x, y, h, s, ph){
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(h);
+      ctx.globalAlpha = 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(139,92,246,.8)'; ctx.shadowBlur = 10;
+      var base = [0.7, 1.35, 1.9, 2.5];
+      ctx.strokeStyle = 'rgba(196,181,253,.95)';
+      ctx.lineWidth = Math.max(1, s * 0.16);
+      for (var sd = -1; sd <= 1; sd += 2){
+        for (var j = 0; j < 4; j++){
+          var a = base[j] + 0.3 * Math.sin(ph + j * 1.7 + (sd > 0 ? 0 : Math.PI));
+          var hx = (0.9 - j * 0.5) * s * 0.8, hy = sd * s * 0.5;
+          var kx = hx + Math.cos(a) * s * 1.9, ky = hy + sd * Math.sin(a) * s * 1.9;
+          var a2 = a + 0.55;
+          var fx = kx + Math.cos(a2) * s * 2.1, fy = ky + sd * Math.sin(a2) * s * 2.1;
+          ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(kx, ky); ctx.lineTo(fx, fy); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#0b0810';
+      ctx.strokeStyle = 'rgba(196,181,253,.9)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(-1.9 * s, 0, 2.2 * s, 1.7 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0.7 * s, 0, 1.15 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(190,165,255,1)';
+      ctx.beginPath(); ctx.arc(1.5 * s, -0.45 * s, 0.26 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(1.5 * s, 0.45 * s, 0.26 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSpiderScene(tc, tm, spN){
+      if (tc < SP.start) return;
+      var w = webs[0], s = isMobile ? 5.5 : 7.5, i;
+      var target = SP_TARGETS[spN % SP_TARGETS.length], best = 0, bv = -2;
+      for (i = 0; i < w.N; i++){ var c2 = Math.cos(w.ang[i] - target); if (c2 > bv){ bv = c2; best = i; } }
+
+      if (tc < SP.drop){
+        var walking = tc < SP.start + SP.walk;
+        var q = clamp((tc - SP.start) / SP.walk);
+        q = q * q * (3 - 2 * q);
+        q = clamp(q - 0.012 * Math.sin(q * 14 * Math.PI));
+        var d = w.R * (1 - q);
+        var p = webPoint(w, best, d, w.rings, tm);
+        var h = w.ang[best] + Math.PI;
+        var ph = walking ? (w.R - d) * 0.11 : tm * 3;
+        if (!walking) h += Math.sin(tm * 2.2) * 0.35;
+        drawSpider(p[0], p[1], h, s, ph);
+      } else {
+        var tf = tc - SP.drop, x0 = w.cx, y0 = w.cy, g = H * 1.15;
+        var y = y0 + 30 * tf + 0.5 * g * tf * tf;
+        var x = x0 + Math.sin(tf * 6) * 10 * Math.min(1, tf * 3);
+        if (y > H + 80) return;
+        if (tf < 1.1){
+          ctx.globalAlpha = 0.7 * (1 - tf / 1.1);
+          ctx.strokeStyle = 'rgba(225,215,255,1)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
+        }
+        drawSpider(x, y, Math.PI / 2 + Math.sin(tf * 9) * 0.35, s, tf * 22);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function draw(tc, tm, mode, spN, still){
+      var br = mode === 0 ? MODE0.breakAt : MODE1.breakAt;
+      var tb = still ? -99 : tc - br;
+      shake = tb < 0 ? clamp(1 + tb) : 1;
       ctx.clearRect(0, 0, W, H);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      for (var n = 0; n < webs.length; n++) drawWeb(webs[n], t, tm);
+      for (var n = 0; n < webs.length; n++) drawWeb(webs[n], tc, tm, tb, mode);
+      ctx.globalAlpha = 1;
+      if (mode === 1 && !still) drawSpiderScene(tc, tm, spN);
       ctx.globalAlpha = 1;
     }
 
@@ -493,15 +599,17 @@
     window.addEventListener('resize', function(){
       isMobile = innerWidth < 700;
       setup();
-      if (reduce) draw(BUILD + 10, 0);
+      if (reduce) draw(40, 0, 0, 0, true);
     });
 
-    if (reduce){ draw(BUILD + 10, 0); return; }
+    if (reduce){ draw(40, 0, 0, 0, true); return; }
 
-    var t0 = performance.now();
+    var t0 = performance.now(), cs = t0, cycle = 0;
     (function loop(now){
-      var s = (now - t0) / 1000;
-      draw(s, s);
+      var tc = (now - cs) / 1000, mode = cycle % 2;
+      var tot = mode === 0 ? MODE0.total : MODE1.total;
+      if (tc >= tot){ cycle++; cs = now; tc = 0; mode = cycle % 2; }
+      draw(tc, (now - t0) / 1000, mode, Math.floor(cycle / 2), false);
       requestAnimationFrame(loop);
     })(t0);
   })();
