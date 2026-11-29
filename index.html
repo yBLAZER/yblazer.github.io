@@ -7,13 +7,13 @@
   <meta name="description" content="Blazer — Desenvolvedor Roblox. Projetos: BlackHole (efeitos) e TopBar - Blazer (sistema de topbar minimalista).">
 
   <meta property="og:title" content="Blazer — Roblox">
-  <meta property="og:description" content="BlackHole • TopBar - Blazer • Lua">
+  <meta property="og:description" content="BlackHole • TopBar - Blazer • Luau">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yblazer.github.io">
   <meta property="og:image" content="https://yblazer.github.io/images/avatar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blazer — Roblox">
-  <meta name="twitter:description" content="BlackHole • TopBar - Blazer • Lua">
+  <meta name="twitter:description" content="BlackHole • TopBar - Blazer • Luau">
   <meta name="twitter:image" content="https://yblazer.github.io/images/avatar.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100c18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='36' font-weight='300' fill='%23a78bfa' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
@@ -87,13 +87,34 @@
     .btn:hover{border-color:var(--roxo);color:#fff;background:rgba(139,92,246,.18)}
     .btn.pri{border-color:var(--roxo);background:rgba(139,92,246,.22)}
 
-    section{border-top:1px solid var(--borda);padding:clamp(46px,8vw,80px) 0;background:rgba(8,8,10,.35)}
+    section{border-top:1px solid var(--borda);padding:clamp(52px,9vw,90px) 0;background:rgba(8,8,10,.35)}
+
+    /* ── Section head numerada ── */
+    .sec-head{display:flex;align-items:flex-start;gap:clamp(12px,3vw,20px);margin-bottom:30px}
+    .sec-num{
+      font-size:10px;letter-spacing:.2em;color:var(--roxo);
+      border:1px solid var(--borda2);padding:5px 10px;flex-shrink:0;
+      font-variant-numeric:tabular-nums;line-height:1;margin-top:3px;
+      background:rgba(139,92,246,.06);
+    }
+    .sec-head > div{display:flex;flex-direction:column;min-width:0}
+    .sec-head h2{margin-bottom:0}
+
     .rotulo{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--roxo);margin-bottom:10px}
     h2{font-size:clamp(1.4rem,4.2vw,2rem);font-weight:200;letter-spacing:.05em;color:#fff;margin-bottom:22px}
+
+    /* ── Sobre ── */
     .sobre p{color:var(--cinza);max-width:640px;margin-bottom:12px}
     .sobre strong{color:var(--txt);font-weight:400}
+    .sobre-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:1px;background:var(--borda);border:1px solid var(--borda);margin-top:26px;
+    }
+    .sobre-item{background:rgba(14,11,20,.7);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+    .sobre-k{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza2)}
+    .sobre-v{font-size:.92rem;color:var(--txt);font-weight:400;letter-spacing:.02em}
 
-    /* Projeto */
+    /* ── Projeto ── */
     .proj{border:1px solid var(--borda);background:var(--painel);backdrop-filter:blur(6px);overflow:hidden}
     .proj-vis{
       position:relative;width:100%;height:clamp(200px,38vw,300px);
@@ -105,10 +126,18 @@
     .proj h3{font-size:1.25rem;font-weight:400;letter-spacing:.03em;color:#f4f4f8}
     .proj p{font-size:.94rem;color:var(--cinza);line-height:1.6}
     .proj strong{color:var(--txt);font-weight:400}
-    .meta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza2)}
     .lista{list-style:none;display:grid;gap:6px;margin-top:4px}
     .lista li{font-size:.9rem;color:var(--cinza);padding-left:16px;position:relative}
     .lista li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--roxo)}
+
+    /* Tags de tech dentro do card */
+    .proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .ptag{
+      font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+      padding:4px 9px;border:1px solid var(--borda2);color:var(--cinza);
+      background:rgba(139,92,246,.04);
+    }
+    .ptag.hi{border-color:rgba(139,92,246,.55);color:var(--roxo2);background:rgba(139,92,246,.1)}
 
     /* BlackHole (visual CSS + gif por cima) */
     .bh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
@@ -169,6 +198,16 @@
     .arvore-img img{width:172px;max-width:100%;height:auto;border:1px solid var(--borda)}
     .arvore-img span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza2)}
 
+    /* ── Skills ── */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .skill-group{border:1px solid var(--borda);background:var(--painel);padding:16px 18px;backdrop-filter:blur(6px)}
+    .skill-title{
+      font-size:9px;letter-spacing:.26em;text-transform:uppercase;
+      color:var(--roxo2);margin-bottom:10px;font-weight:400;
+    }
+    .skill-group .chips{gap:6px}
+    .skill-group .chip{font-size:10px;padding:6px 10px;letter-spacing:.1em}
+
     .chips{display:flex;flex-wrap:wrap;gap:8px}
     .chip{
       padding:8px 14px;border:1px solid var(--borda);background:var(--painel);
@@ -176,6 +215,7 @@
     }
     .chip.d{color:#fff;border-color:var(--roxo)}
 
+    /* ── Contato ── */
     .contato{text-align:center}
     .linkao{
       display:inline-block;font-size:clamp(1.1rem,4.6vw,1.7rem);font-weight:200;letter-spacing:.08em;
@@ -207,6 +247,9 @@
       .topo nav a{margin:0 8px}
       .nome{letter-spacing:.14em}
       .tb-bar{gap:8px;transform:scale(.82)}
+      .sec-head{gap:10px}
+      .sec-num{font-size:9px;padding:4px 7px}
+      .sobre-grid{grid-template-columns:repeat(2,1fr)}
     }
   </style>
 </head>
@@ -229,7 +272,7 @@
   <div class="container hero" id="topo">
     <img class="avatar" src="images/avatar.jpg" alt="Foto de Blazer">
     <h1 class="nome">Blazer</h1>
-    <p class="sub">Desenvolvedor Roblox · Lua · Efeitos · UI</p>
+    <p class="sub">Desenvolvedor Roblox · Luau · Efeitos · UI</p>
     <div class="acoes">
       <a class="btn pri" href="#blackhole">BlackHole</a>
       <a class="btn pri" href="#topbar">TopBar</a>
@@ -237,20 +280,39 @@
     </div>
   </div>
 
+  <!-- 01 — SOBRE -->
   <section id="sobre">
-    <div class="container sobre">
-      <p class="rotulo">Sobre</p>
-      <h2>Meus trabalhos no Roblox.</h2>
-      <p>Desenvolvo no <strong>Roblox Studio</strong> usando <strong>Lua</strong>. Até agora, meus projetos são dois: o <strong>BlackHole</strong> e o <strong>TopBar - Blazer</strong>.</p>
-      <p>Sei rastrear e entender <strong>bugs e logs</strong>. Meu foco atual é 100% em Roblox. Graduando em <strong>Farmácia</strong>.</p>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <p class="rotulo">Sobre</p>
+          <h2>Meus trabalhos no Roblox.</h2>
+        </div>
+      </div>
+      <div class="sobre">
+        <p>Desenvolvo no <strong>Roblox Studio</strong> usando <strong>Luau (Lua)</strong>. Até agora, meus projetos são dois: o <strong>BlackHole</strong> e o <strong>TopBar - Blazer</strong>.</p>
+        <p>Sei rastrear e entender <strong>bugs e logs</strong>. Meu foco atual é 100% em Roblox. Graduando em <strong>Farmácia</strong>.</p>
+      </div>
+      <div class="sobre-grid">
+        <div class="sobre-item"><span class="sobre-k">Foco</span><span class="sobre-v">Roblox Studio</span></div>
+        <div class="sobre-item"><span class="sobre-k">Linguagem</span><span class="sobre-v">Luau (Lua)</span></div>
+        <div class="sobre-item"><span class="sobre-k">Especialidade</span><span class="sobre-v">Efeitos & UI</span></div>
+        <div class="sobre-item"><span class="sobre-k">Formação</span><span class="sobre-v">Farmácia</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- PROJETO 1 -->
+  <!-- 02 — PROJETO 01 -->
   <section id="blackhole">
     <div class="container">
-      <p class="rotulo">Projeto 01</p>
-      <h2>BlackHole.</h2>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <p class="rotulo">Projeto · 01</p>
+          <h2>BlackHole.</h2>
+        </div>
+      </div>
 
       <div class="proj">
         <div class="galeria">
@@ -267,17 +329,27 @@
             <li>Criação base do buraco negro</li>
             <li>Efeitos visuais do buraco negro</li>
           </ul>
-          <span class="meta">Lua · Roblox Studio · Efeitos</span>
+          <div class="proj-tags">
+            <span class="ptag hi">Luau</span>
+            <span class="ptag hi">Roblox Studio</span>
+            <span class="ptag">Efeitos Visuais</span>
+            <span class="ptag">Sistema Base</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJETO 2 -->
+  <!-- 03 — PROJETO 02 -->
   <section id="topbar">
     <div class="container">
-      <p class="rotulo">Projeto 02</p>
-      <h2>TopBar - Blazer.</h2>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <p class="rotulo">Projeto · 02</p>
+          <h2>TopBar - Blazer.</h2>
+        </div>
+      </div>
 
       <div class="proj">
         <div class="galeria dupla">
@@ -303,28 +375,64 @@
             <img src="images/topbar-pasta.png" alt="Pasta TopbarSystem: Client, Config, Themes, Topbar">
             <span>Estrutura da pasta no Roblox Studio</span>
           </div>
-          <span class="meta">Lua · UI · Roblox Studio</span>
+          <div class="proj-tags">
+            <span class="ptag hi">Luau</span>
+            <span class="ptag hi">UI / HUD</span>
+            <span class="ptag hi">Roblox Studio</span>
+            <span class="ptag">Sistemas</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 04 — SKILLS -->
   <section id="skills">
     <div class="container">
-      <p class="rotulo">Skills</p>
-      <h2>O que eu uso.</h2>
-      <div class="chips">
-        <span class="chip d">Lua</span>
-        <span class="chip d">Roblox Studio</span>
-        <span class="chip d">Lógica de Programação</span>
-        <span class="chip">Efeitos Visuais</span>
-        <span class="chip">UI</span>
-        <span class="chip">Debug · Erros & Logs</span>
-        <span class="chip">Git & GitHub</span>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <p class="rotulo">Skills</p>
+          <h2>O que eu uso.</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3 class="skill-title">Core</h3>
+          <div class="chips">
+            <span class="chip d">Luau (Lua)</span>
+            <span class="chip d">Roblox Studio</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-title">Programação</h3>
+          <div class="chips">
+            <span class="chip">Sistemas de Gameplay</span>
+            <span class="chip">Lógica Cliente/Servidor</span>
+            <span class="chip">Otimização</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-title">Visual & Interface</h3>
+          <div class="chips">
+            <span class="chip">UI / HUD Customizada</span>
+            <span class="chip">Efeitos Visuais (VFX)</span>
+            <span class="chip">Viewports & Animações</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-title">Qualidade</h3>
+          <div class="chips">
+            <span class="chip">Debug</span>
+            <span class="chip">Análise de Erros & Logs</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 05 — CONTATO -->
   <section id="contato" class="contato">
     <div class="container">
       <p class="rotulo">Contato</p>
@@ -415,7 +523,6 @@
       return [m * m * a[0] + 2 * m * u * q[0] + u * u * b[0], m * m * a[1] + 2 * m * u * q[1] + u * u * b[1]];
     }
 
-    // progresso de quebra de um fio: 0 inteiro, 1 sumiu
     function bprog(w, k, i, tb, mode){
       if (tb <= 0) return 0;
       var h = hsh(w.seed, k, i), bk;
@@ -518,7 +625,6 @@
       }
     }
 
-    // ARANHA (cabeça aponta para +x local)
     function drawSpider(x, y, h, s, ph){
       ctx.save();
       ctx.translate(x, y); ctx.rotate(h);
