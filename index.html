@@ -9,213 +9,243 @@
 <meta property="og:description" content="BlackHole • TopBar - Blazer • Luau • Programação & UI">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yblazer.github.io">
-<meta property="og:image" content="images/avatar.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#080808;--card:#111;--line:#262626;--txt:#f5f5f5;--muted:#a8a8a8;--muted2:#777}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
-/* FUNDO IMERSIVO */
-.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 50% -10%,rgba(255,255,255,.12),transparent 60%),radial-gradient(700px 400px at 90% 20%,rgba(255,255,255,.06),transparent 60%),radial-gradient(600px 500px at 10% 90%,rgba(255,255,255,.05),transparent 60%)}
-.bg-grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
-/* PROGRESSO NO TOPO */
-#progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:50;background:linear-gradient(90deg,#fff,#9ca3af,#fff);background-size:200% 100%;animation:gradMove 3s linear infinite;box-shadow:0 0 12px rgba(255,255,255,.5)}
-@keyframes gradMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 a{color:inherit;text-decoration:none}
-#web{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.6}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+button{font-family:inherit;cursor:pointer}
+/* FUNDO */
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 50% -10%,rgba(255,255,255,.11),transparent 60%),radial-gradient(700px 400px at 90% 20%,rgba(255,255,255,.05),transparent 60%),radial-gradient(600px 500px at 10% 90%,rgba(255,255,255,.05),transparent 60%)}
+#web{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:60;background:linear-gradient(90deg,#fff,#9a9a9a,#fff);background-size:200% 100%;animation:gradMove 2.5s linear infinite}
+@keyframes gradMove{to{background-position:200% 0}}
 /* HEADER */
-header{position:sticky;top:0;background:rgba(8,8,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);z-index:10}
-.nav{max-width:900px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:.5px;font-size:20px;background:linear-gradient(90deg,#fff,#a3a3a3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 4s linear infinite}
-.logo span{color:#666;-webkit-text-fill-color:#666}
-.nav-links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-.nav-links a{position:relative;padding:4px 0;transition:.25s}
-.nav-links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:linear-gradient(90deg,#fff,#888);transition:.3s}
-.nav-links a:hover{color:#fff}.nav-links a:hover:after{width:100%}
-/* REVEAL - animação de cada layout */
-.reveal{opacity:0;transform:translateY(28px) scale(.985);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
-.reveal.visible{opacity:1;transform:none;filter:none}
-.reveal-left{transform:translateX(-32px);}.reveal-right{transform:translateX(32px)}
-.delay1{transition-delay:.08s}.delay2{transition-delay:.16s}.delay3{transition-delay:.24s}.delay4{transition-delay:.32s}
-/* HERO */
-.hero{padding:84px 0 58px;text-align:center;position:relative}
-.avatar-wrap{width:148px;height:148px;margin:0 auto 22px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#fff,#555,#fff,#999,#fff);background-size:200% 200%;animation:spinSlow 6s linear infinite, floatY 4s ease-in-out infinite;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.6),0 0 40px rgba(255,255,255,.12)}
-@keyframes spinSlow{to{transform:rotate(360deg)}} @keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -8px}}
-.avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1a1a1a}
-.avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
-.badge{display:inline-block;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);color:#e5e5e5;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:18px;animation:badgeGlow 3s ease-in-out infinite}
-@keyframes badgeGlow{0%,100%{box-shadow:0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 22px rgba(255,255,255,.18)}}
-/* TEXTO COM GRADIENTE */
-h1{font-size:78px;line-height:.9;letter-spacing:-.05em;font-weight:900;background:linear-gradient(100deg,#fff 10%,#d4d4d4 30%,#8a8a8a 50%,#fff 70%,#a3a3a3 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 5s linear infinite, heroIn .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes heroIn{from{opacity:0;transform:translateY(18px) scale(.97);letter-spacing:.1em}to{opacity:1;transform:none}}
-.subtitle{margin:16px auto 8px;font-size:19px;max-width:640px;font-weight:600;background:linear-gradient(90deg,#fff,#b5b5b5,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 4s linear infinite}
-.hero-sub{color:var(--muted2);font-size:14px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
-.hero-sub b{color:#e5e5e5;font-weight:600}
+header{position:sticky;top:0;background:rgba(8,8,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.nav{max-width:880px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:.5px;font-size:19px;background:linear-gradient(90deg,#fff,#a3a3a3,#fff,#d4d4d4);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 3s linear infinite}
+.logo span{color:transparent}
+.nav-links{display:flex;gap:6px;font-size:13px;color:var(--muted)}
+.nav-links a{padding:8px 12px;border-radius:999px;border:1px solid transparent;transition:.2s}
+.nav-links a:hover{color:#fff;border-color:#2a2a2a;background:#141414}
+/* HERO - SÓ NOME, SEM AVATAR, SEM BOLA GIRANDO */
+.hero{padding:88px 0 56px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--line);background:rgba(18,18,18,.9);color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:22px}
+h1{font-size:84px;line-height:.9;letter-spacing:-.05em;font-weight:900;background:linear-gradient(90deg,#fff 0%,#c9c9c9 25%,#6f6f6f 50%,#fff 75%,#a3a3a3 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 4s linear infinite,heroIn .9s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.hero-line{width:72px;height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.subtitle{margin:6px auto 8px;font-size:19px;max-width:640px;background:linear-gradient(90deg,#fff,#a3a3a3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 3.5s linear infinite}
+.hero-sub{color:var(--muted2);font-size:14px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
-.btn-primary{background:linear-gradient(135deg,#fff,#c9c9c9,#fff);background-size:200% 100%;color:#000;border-color:#fff;animation:gradMove 3s linear infinite}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.22)}
-.btn-ghost{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
-.btn-ghost:hover{transform:translateY(-2px);border-color:#fff;background:rgba(255,255,255,.09)}
-/* SECTIONS */
-section{padding:62px 0;border-top:1px solid rgba(255,255,255,.07);position:relative}
-.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#999;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace}
-.label:after{content:"";height:1px;width:42px;background:linear-gradient(90deg,#fff,transparent)}
-h2{font-size:40px;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px;font-weight:900;background:linear-gradient(100deg,#fff 0%,#e5e5e5 35%,#9a9a9a 60%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-h2 .grad-word{background:linear-gradient(90deg,#fff,#a3a3a3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 3.5s linear infinite}
-.lead{color:var(--muted);font-size:16.5px;max-width:700px}
+.btn{padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}
+.btn-primary{background:linear-gradient(180deg,#fff,#d4d4d4);color:#000;border-color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.15)}
+.btn-ghost{background:#141414;color:#fff}
+.btn-ghost:hover{transform:translateY(-2px);background:#1c1c1c}
+/* SECTIONS + REVEAL */
+section{padding:56px 0;border-top:1px solid #1a1a1a}
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.reveal.visible{opacity:1;transform:none;filter:none}
+.reveal-left{transform:translateX(-28px)}
+.reveal-right{transform:translateX(28px)}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.label::after{content:"";height:1px;width:42px;background:linear-gradient(90deg,#fff,transparent)}
+h2{font-size:38px;letter-spacing:-.02em;line-height:1.05;margin-bottom:12px;background:linear-gradient(90deg,#fff 0%,#bdbdbd 45%,#6f6f6f 70%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:16px;max-width:680px}
 .lead b{color:#fff}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.info{background:linear-gradient(180deg,#151515,#0f0f0f);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px;transition:.3s;position:relative;overflow:hidden}
-.info:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%);opacity:0;transition:.3s}
-.info:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25);box-shadow:0 16px 36px rgba(0,0,0,.5)}
-.info:hover:before{opacity:1}
-.info small{color:#888;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px;font-family:"JetBrains Mono",monospace}
-.info strong{font-size:15.5px;background:linear-gradient(90deg,#fff,#bdbdbd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:.25s}
+.info:hover{transform:translateY(-3px);border-color:#3a3a3a}
+.info small{color:var(--muted2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.info strong{font-size:15px}
 .info p{color:var(--muted);font-size:13px;margin-top:4px}
-/* PROJETOS */
-.proj{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:26px;align-items:start}
-.media{background:#111;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;transition:.35s;position:relative}
-.media:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(255,255,255,.28);box-shadow:0 20px 44px rgba(0,0,0,.55)}
-.media img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#1a1a1a;transition:.5s}
-.media:hover img{transform:scale(1.04)}
-.media figcaption{padding:11px 14px;color:var(--muted);font-size:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between}
-.media figcaption span:last-child{color:#666;font-family:"JetBrains Mono",monospace}
+/* PROJECT */
+.proj{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:24px;align-items:start}
+.media{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+.media:hover{transform:translateY(-3px);border-color:#3a3a3a}
+.media img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#1a1a1a;transition:.4s}
+.media:hover img{transform:scale(1.03)}
+.media figcaption{padding:10px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 .media.small img{aspect-ratio:16/9}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tag{font-size:12px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,#1a1a1a,#121212);padding:7px 11px;border-radius:999px;color:#d4d4d4;transition:.25s}
-.tag:hover{border-color:#fff;transform:translateY(-1px)}
-ul.check{list-style:none;margin-top:16px;display:grid;gap:11px;color:var(--muted);font-size:14.5px}
-ul.check li{padding:11px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;transition:.25s}
-ul.check li:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(4px)}
-ul.check li:before{content:"— ";color:#fff;font-weight:800}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tag{font-size:12px;border:1px solid var(--line);background:#151515;padding:6px 10px;border-radius:999px;color:var(--muted)}
+ul.check{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--muted);font-size:14px}
+ul.check li:before{content:"— ";color:#fff}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.gallery figure{background:#111;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;transition:.3s}
-.gallery figure:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.gallery figure{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.25s}
+.gallery figure:hover{transform:translateY(-3px)}
 .gallery img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#1a1a1a}
-.gallery figcaption{padding:9px 12px;font-size:12px;color:var(--muted)}
-/* SKILLS */
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.skill{background:linear-gradient(180deg,#151515,#0f0f0f);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:20px;transition:.3s}
-.skill:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22)}
-.skill h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;background:linear-gradient(90deg,#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gallery figcaption{padding:8px 12px;font-size:12px;color:var(--muted)}
+/* SKILLS - chips clicáveis */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:.25s}
+.skill:hover{border-color:#3a3a3a}
+.skill h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.skill h3 i{font-style:normal;font-family:JetBrains Mono,monospace;font-size:11px;color:#666}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#1c1c1c;border:1px solid rgba(255,255,255,.1);padding:8px 12px;border-radius:999px;font-size:13px;transition:.25s}
-.chip:hover{background:linear-gradient(90deg,#fff,#c9c9c9);color:#000;border-color:#fff;transform:translateY(-1px)}
+.chip{background:#1c1c1c;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:13px;color:#e5e5e5;transition:.2s;position:relative}
+.chip:hover{background:#fff;color:#000;transform:translateY(-2px);border-color:#fff}
+.chip::after{content:" +";font-weight:800;opacity:.6}
+.hint{font-size:12px;color:var(--muted2);margin-top:14px}
 /* CONTATO */
-.contact-box{background:linear-gradient(180deg,#1a1a1a,#0c0c0c);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:34px;text-align:center;position:relative;overflow:hidden}
-.contact-box:before{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);background-size:200% 100%;animation:gradMove 3s linear infinite;opacity:.5;pointer-events:none}
-.contact-box h2{margin-bottom:10px}
-footer{padding:30px 0 42px;color:#666;font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,.07)}
-footer b{background:linear-gradient(90deg,#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(max-width:700px){h1{font-size:48px}h2{font-size:30px}.grid4{grid-template-columns:1fr 1fr}.proj{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.nav-links{display:none}}
-/* ARANHA */
-.spider-wrap{position:fixed;top:0;right:28px;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:swing 4.2s ease-in-out infinite}
-.spider-thread{width:1px;height:72px;background:rgba(255,255,255,.25);animation:threadStretch 4.2s ease-in-out infinite}
-.spider svg{width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));animation:spiderBob 4.2s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3.5deg) translateX(-6px)}}
-@keyframes threadStretch{0%,100%{height:72px}50%{height:78px}}
-@keyframes spiderBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) rotate(2deg)}}
+.contact-box{background:linear-gradient(180deg,#171717,#0f0f0f);border:1px solid var(--line);border-radius:18px;padding:32px;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 160px at 50% 0%,rgba(255,255,255,.12),transparent 70%);pointer-events:none}
+.contact-box h2{margin-bottom:8px}
+footer{padding:28px 0 40px;color:var(--muted2);font-size:13px;text-align:center;border-top:1px solid #1a1a1a;position:relative;z-index:1}
+@media(max-width:700px){h1{font-size:58px}.grid4{grid-template-columns:1fr 1fr}.proj{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.nav-links{display:none}}
+/* ARANHA - mantida, discreta, sem bola girando no hero */
+.spider-wrap{position:fixed;top:0;right:28px;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:swing 4.2s ease-in-out infinite}
+.spider-thread{width:1px;height:72px;background:rgba(255,255,255,.22)}
+.spider svg{width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3.5deg)}}
+/* ===== WARP - TRANSIÇÃO DE TEIA ===== */
+#warp{position:fixed;inset:0;background:#000;z-index:100;display:none;align-items:center;justify-content:center;overflow:hidden}
+#warp.active{display:flex}
+#warpCanvas{position:absolute;inset:0;width:100%;height:100%}
+.warp-center{position:relative;text-align:center;z-index:2}
+.warp-spider{font-family:JetBrains Mono,monospace;font-size:28px;letter-spacing:.1em}
+.warp-label{font-family:JetBrains Mono,monospace;font-size:12px;letter-spacing:.28em;color:#a3a3a3;margin-top:14px;text-transform:uppercase}
+.warp-target{font-size:34px;font-weight:900;margin-top:8px;background:linear-gradient(90deg,#fff,#a3a3a3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 1.2s linear infinite}
+.warp-bar{width:220px;height:2px;background:#222;margin:18px auto 0;overflow:hidden;border-radius:999px}
+.warp-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#fff,#888,#fff)}
+.warp-steps{font-family:JetBrains Mono,monospace;font-size:11px;color:#777;margin-top:10px;letter-spacing:.08em}
+/* ===== MODAL SKILL ===== */
+#skillModal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:20px}
+#skillModal.open{display:flex}
+.modal-card{width:100%;max-width:640px;background:linear-gradient(180deg,#171717,#0f0f0f);border:1px solid #333;border-radius:20px 20px 16px 16px;padding:26px;position:relative;animation:modalIn .35s ease both;max-height:86vh;overflow:auto}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid #333;background:#111;color:#fff;font-size:18px;line-height:1}
+.modal-tag{font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.2em;color:#888;text-transform:uppercase}
+.modal-card h3{font-size:28px;margin:8px 0 6px;background:linear-gradient(90deg,#fff,#a3a3a3,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-card .modal-desc{color:var(--muted);font-size:15px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.modal-box{background:#111;border:1px solid #262626;border-radius:12px;padding:14px}
+.modal-box b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.modal-box p{font-size:13px;color:var(--muted);margin-top:6px}
+.modal-foot{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.modal-foot span{font-size:12px;border:1px solid #2a2a2a;background:#161616;padding:6px 10px;border-radius:999px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="bg-glow"></div><div class="bg-grain"></div><div id="progress"></div>
-<canvas id="web" width="1200" height="800"></canvas>
+<div class="bg-glow"></div>
+<div class="progress" id="progress"></div>
+<canvas id="web"></canvas>
+
 <div class="spider-wrap" aria-hidden="true"><div class="spider-thread"></div><div class="spider"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="22" r="8" fill="#1a1a1a" stroke="#999" stroke-width="1"/><circle cx="20" cy="12" r="5" fill="#1a1a1a" stroke="#999" stroke-width="1"/><circle cx="18" cy="11" r="1.2" fill="#fff"/><circle cx="22" cy="11" r="1.2" fill="#fff"/><path d="M12 18 L4 12 M12 22 L3 22 M13 27 L5 32 M27 18 L35 12 M28 22 L37 22 M27 27 L35 32 M16 29 L14 37 M24 29 L26 37" stroke="#aaa" stroke-width="1"/></svg></div></div>
 
-<header><div class="nav"><div class="logo">BLAZER<span>_</span></div><nav class="nav-links"><a href="#sobre">Sobre</a><a href="#blackhole">BlackHole</a><a href="#topbar">TopBar</a><a href="#skills">Skills</a><a href="#contato">Contato</a></nav></div></header>
+<!-- WARP OVERLAY -->
+<div id="warp"><canvas id="warpCanvas"></canvas><div class="warp-center"><div class="warp-spider">🕷</div><div class="warp-label" id="warpLabel">TEIA • WARP</div><div class="warp-target" id="warpTarget">SOBRE</div><div class="warp-bar"><i id="warpBarFill"></i></div><div class="warp-steps" id="warpSteps">01 — Tecendo fios…</div></div></div>
+
+<!-- MODAL SKILL -->
+<div id="skillModal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div class="modal-tag" id="modalTag">CORE</div><h3 id="modalTitle">Luau (Lua)</h3><p class="modal-desc" id="modalDesc"></p><div class="modal-grid"><div class="modal-box"><b>O que é</b><p id="modalWhat"></p></div><div class="modal-box"><b>Como eu faço</b><p id="modalHow"></p></div></div><div class="modal-box" style="margin-top:12px"><b>Onde eu uso</b><p id="modalWhere"></p></div><div class="modal-foot" id="modalFoot"></div></div></div>
+
+<header><div class="nav"><div class="logo">BLAZER_</div><nav class="nav-links"><a href="#sobre" data-warp="sobre" data-name="SOBRE">Sobre</a><a href="#blackhole" data-warp="blackhole" data-name="BLACKHOLE">BlackHole</a><a href="#topbar" data-warp="topbar" data-name="TOPBAR">TopBar</a><a href="#skills" data-warp="skills" data-name="SKILLS">Skills</a><a href="#contato" data-warp="contato" data-name="CONTATO">Contato</a></nav></div></header>
 
 <main class="wrap">
-<div class="hero">
-<div class="avatar-wrap"><div class="avatar-inner"><img src="images/avatar.jpg" alt="Avatar do Blazer"></div></div>
-<div class="badge">Desenvolvedor Roblox • Luau • Programação & UI</div>
-<h1>BLAZER</h1>
-<p class="subtitle">Programação & UI que faz o jogo funcionar — e parecer foda.</p>
-<p class="hero-sub">Foco 100% em <b>ROBLOX</b> • Sistemas • Interface</p>
-<div class="btns"><a class="btn btn-primary" href="#blackhole">Ver BlackHole</a><a class="btn btn-ghost" href="#topbar">Ver TopBar</a><a class="btn btn-ghost" href="https://github.com/yBLAZER" target="_blank" rel="noopener">GitHub →</a></div>
-</div>
+  <div class="hero">
+    <div class="badge">Desenvolvedor Roblox</div>
+    <h1>BLAZER</h1>
+    <div class="hero-line"></div>
+    <p class="subtitle">Desenvolvedor Roblox · Luau · Programação & UI</p>
+    <p class="hero-sub">Foco 100% em Roblox. Programação e interface.</p>
+    <div class="btns"><a class="btn btn-primary" href="#blackhole" data-warp="blackhole" data-name="BLACKHOLE">BlackHole</a><a class="btn btn-ghost" href="#topbar" data-warp="topbar" data-name="TOPBAR">TopBar - Blazer</a><a class="btn btn-ghost" href="https://github.com/yBLAZER" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
 
-<section id="sobre" class="reveal">
-<div class="label">01 — Sobre</div>
-<h2>Meus trabalhos <span class="grad-word">no Roblox.</span></h2>
-<p class="lead">Desenvolvo no <b>Roblox Studio</b> usando <b>Luau (Lua)</b>. Meus projetos são <b>BlackHole</b> e <b>TopBar - Blazer</b>. Sei rastrear e entender bugs e logs. Meu foco é 100% Roblox, com especialidade em <b>programação e interface</b>.</p>
-<div class="grid4">
-<div class="info reveal delay1"><small>Foco</small><strong>Roblox Studio</strong><p>Desenvolvimento de jogos</p></div>
-<div class="info reveal delay2"><small>Linguagem</small><strong>Luau (Lua)</strong><p>Cliente / Servidor</p></div>
-<div class="info reveal delay3"><small>Especialidade</small><strong>Programação & UI</strong><p>Sistemas e interface</p></div>
-<div class="info reveal delay4"><small>Atuação</small><strong>Sistemas & Interface</strong><p>Gameplay + HUD</p></div>
-</div>
-</section>
+  <section id="sobre" class="reveal"><div class="label">01 — Sobre</div><h2>Meus trabalhos no Roblox.</h2><p class="lead">Desenvolvo no <b>Roblox Studio</b> usando <b>Luau (Lua)</b>. Meus projetos são <b>BlackHole</b> e <b>TopBar - Blazer</b>. Sei rastrear e entender bugs e logs. Meu foco é 100% Roblox, com especialidade em <b>programação e interface</b>.</p><div class="grid4"><div class="info"><small>Foco</small><strong>Roblox Studio</strong><p>Desenvolvimento de jogos</p></div><div class="info"><small>Linguagem</small><strong>Luau (Lua)</strong><p>Cliente / Servidor</p></div><div class="info"><small>Especialidade</small><strong>Programação & UI</strong><p>Sistemas e interface</p></div><div class="info"><small>Atuação</small><strong>Sistemas & Interface</strong><p>Gameplay + HUD</p></div></div></section>
 
-<section id="blackhole" class="reveal">
-<div class="label">02 — Projeto 01</div>
-<h2><span class="grad-word">BlackHole</span></h2>
-<p class="lead">Sistema do buraco negro com <b>lógica, comportamento e estrutura organizada</b> no Roblox Studio. Focado em programação — como o sistema funciona, como ele se comporta e como ele é organizado.</p>
-<div class="proj">
-<div class="reveal reveal-left">
-<div class="tags"><span class="tag">Luau</span><span class="tag">Roblox Studio</span><span class="tag">Sistemas</span><span class="tag">Programação</span></div>
-<ul class="check"><li>Lógica do buraco negro</li><li>Estrutura em módulos</li><li>Comportamento e interação</li></ul>
-</div>
-<div class="reveal reveal-right">
-<figure class="media"><img src="images/blackhole.gif" alt="BlackHole no Roblox Studio"><figcaption><span>BlackHole no Roblox Studio</span><span>GIF</span></figcaption></figure>
-<figure class="media small" style="margin-top:12px"><img src="images/blackhole-cena.png" alt="Cena do BlackHole"><figcaption><span>Cena do BlackHole</span><span>PNG</span></figcaption></figure>
-</div>
-</div>
-</section>
+  <section id="blackhole" class="reveal reveal-left"><div class="label">02 — Projeto 01</div><h2>BlackHole</h2><p class="lead">Sistema do buraco negro com <b>lógica, comportamento e estrutura organizada</b> no Roblox Studio. Focado em programação — como o sistema funciona, como ele se comporta e como ele é organizado.</p><div class="proj"><div><div class="tags"><span class="tag">Luau</span><span class="tag">Roblox Studio</span><span class="tag">Sistemas</span><span class="tag">Programação</span></div><ul class="check"><li>Lógica do buraco negro</li><li>Estrutura em módulos</li><li>Comportamento e interação</li></ul></div><div><figure class="media"><img src="images/blackhole.gif" alt="BlackHole no Roblox Studio"><figcaption>BlackHole no Roblox Studio</figcaption></figure><figure class="media small" style="margin-top:12px"><img src="images/blackhole-cena.png" alt="Cena do BlackHole"><figcaption>Cena do BlackHole</figcaption></figure></div></div></section>
 
-<section id="topbar" class="reveal">
-<div class="label">03 — Projeto 02</div>
-<h2>TopBar - <span class="grad-word">Blazer</span></h2>
-<p class="lead">Sistema de topbar feito por mim, com funções parecidas com TopbarPlus, porém <b>mais minimalista</b>. Focado em programação e UI limpa.</p>
-<div class="proj">
-<div class="reveal reveal-left">
-<div class="tags"><span class="tag">Luau</span><span class="tag">UI / HUD</span><span class="tag">Roblox Studio</span><span class="tag">Sistemas</span></div>
-<ul class="check"><li>Botões personalizados (ex.: Codes e Config)</li><li>Visual limpo e minimalista</li><li>Estrutura organizada em módulos</li></ul>
-</div>
-<div class="reveal reveal-right">
-<div class="gallery"><figure><img src="images/topbar-codes.png" alt="TopBar - Codes"><figcaption>Codes</figcaption></figure><figure><img src="images/topbar-config.png" alt="TopBar - Config"><figcaption>Config</figcaption></figure></div>
-<figure class="media small" style="margin-top:12px"><img src="images/topbar-pasta.png" alt="Estrutura de pastas do TopBar"><figcaption><span>Pastas</span><span>Estrutura</span></figcaption></figure>
-</div>
-</div>
-</section>
+  <section id="topbar" class="reveal reveal-right"><div class="label">03 — Projeto 02</div><h2>TopBar - Blazer</h2><p class="lead">Sistema de topbar feito por mim, com funções parecidas com TopbarPlus, porém <b>mais minimalista</b>. Focado em programação e UI limpa.</p><div class="proj"><div><div class="tags"><span class="tag">Luau</span><span class="tag">UI / HUD</span><span class="tag">Roblox Studio</span><span class="tag">Sistemas</span></div><ul class="check"><li>Botões personalizados (ex.: Codes e Config)</li><li>Visual limpo e minimalista</li><li>Estrutura organizada em módulos</li></ul></div><div><div class="gallery"><figure><img src="images/topbar-codes.png" alt="TopBar - Codes"><figcaption>Codes</figcaption></figure><figure><img src="images/topbar-config.png" alt="TopBar - Config"><figcaption>Config</figcaption></figure></div><figure class="media small" style="margin-top:12px"><img src="images/topbar-pasta.png" alt="Estrutura de pastas do TopBar"><figcaption>Pastas</figcaption></figure></div></div></section>
 
-<section id="skills" class="reveal">
-<div class="label">04 — Skills</div>
-<h2>O que eu <span class="grad-word">uso.</span></h2>
-<p class="lead">Só <b>programação e UI</b>. Sem animação, sem VFX, sem ViewportFrame.</p>
-<div class="skills">
-<div class="skill reveal delay1"><h3>Core</h3><div class="chips"><span class="chip">Luau (Lua)</span><span class="chip">Roblox Studio</span></div></div>
-<div class="skill reveal delay2"><h3>Programação</h3><div class="chips"><span class="chip">Sistemas de Gameplay</span><span class="chip">Lógica Cliente / Servidor</span><span class="chip">Otimização</span></div></div>
-<div class="skill reveal delay3"><h3>Interface</h3><div class="chips"><span class="chip">UI / HUD Customizada</span><span class="chip">Menus & HUDs</span><span class="chip">Sistemas de Interface</span></div></div>
-<div class="skill reveal delay4"><h3>Qualidade</h3><div class="chips"><span class="chip">Debug</span><span class="chip">Análise de Erros & Logs</span></div></div>
-</div>
-</section>
+  <section id="skills" class="reveal"><div class="label">04 — Skills</div><h2>O que eu uso.</h2><p class="lead">Só <b>programação e UI</b>. Sem animação, sem VFX, sem ViewportFrame. <b>Clica em qualquer chip</b> que abre um card explicando o que é e como eu faço.</p><div class="skills">
+    <div class="skill"><h3>Core <i>01</i></h3><div class="chips"><button class="chip" data-skill="luau">Luau (Lua)</button><button class="chip" data-skill="studio">Roblox Studio</button></div></div>
+    <div class="skill"><h3>Programação <i>02</i></h3><div class="chips"><button class="chip" data-skill="gameplay">Sistemas de Gameplay</button><button class="chip" data-skill="clientserver">Lógica Cliente / Servidor</button><button class="chip" data-skill="otimizacao">Otimização</button></div></div>
+    <div class="skill"><h3>Interface <i>03</i></h3><div class="chips"><button class="chip" data-skill="hud">UI / HUD Customizada</button><button class="chip" data-skill="menus">Menus & HUDs</button><button class="chip" data-skill="sistemasui">Sistemas de Interface</button></div></div>
+    <div class="skill"><h3>Qualidade <i>04</i></h3><div class="chips"><button class="chip" data-skill="debug">Debug</button><button class="chip" data-skill="logs">Análise de Erros & Logs</button></div></div>
+  </div><p class="hint">Dica: clica em “Luau”, “Roblox Studio”, “Sistemas de Gameplay”… cada um abre sua explicação.</p></section>
 
-<section id="contato" class="reveal">
-<div class="contact-box">
-<div class="label" style="justify-content:center">Contato</div>
-<h2>Bora criar <span class="grad-word">algo?</span></h2>
-<p class="lead" style="margin:0 auto 22px;text-align:center">Me chama no Discord ou vê meus projetos no GitHub.</p>
-<div class="btns"><a class="btn btn-primary" href="https://github.com/yBLAZER" target="_blank" rel="noopener">github.com/yBLAZER</a><button class="btn btn-ghost" onclick="navigator.clipboard.writeText('yblazer0381');this.textContent='Copiado!';setTimeout(()=>this.textContent='Discord: yblazer0381',1500)">Discord: yblazer0381</button></div>
-</div>
-</section>
+  <section id="contato" class="reveal"><div class="contact-box"><div class="label" style="justify-content:center">Contato</div><h2>Bora criar algo?</h2><p class="lead" style="margin:0 auto 20px;text-align:center">Me chama no Discord ou vê meus projetos no GitHub.</p><div class="btns"><a class="btn btn-primary" href="https://github.com/yBLAZER" target="_blank" rel="noopener">github.com/yBLAZER</a><button class="btn btn-ghost" onclick="navigator.clipboard.writeText('yblazer0381');this.textContent='Copiado!';setTimeout(()=>this.textContent='Discord: yblazer0381',1500)">Discord: yblazer0381</button></div></div></section>
 </main>
-<footer><b>Blazer</b> © 2026 · Discord: yblazer0381 · Programação & UI</footer>
+<footer>Blazer © 2026 · Discord: yblazer0381</footer>
 
 <script>
-// REVEAL - animação de cada layout ao rolar
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // PROGRESSO
-window.addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%'},{passive:true});
-// TEIA ANIMADA - pouca
-const c=document.getElementById('web'); const ctx=c.getContext('2d');
-let W=0,H=0; function resize(){W=c.width=window.innerWidth; H=c.height=window.innerHeight;} resize(); window.addEventListener('resize',resize);
-function fio(x1,y1,x2,y2,t,amp,phase){ctx.beginPath();ctx.moveTo(x1,y1);const mx=(x1+x2)/2+Math.sin(t*0.9+phase)*amp;const my=(y1+y2)/2+Math.cos(t*0.7+phase)*amp;ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();}
-function draw(t){ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,0.14)';ctx.lineWidth=1;const time=t/1000;fio(0,0,190,230,time,6,0);fio(0,50,210,190,time,5,1.5);fio(W,0,W-70,78,time,4,2.5);fio(0,H,170,H-150,time,7,3.5);ctx.strokeStyle='rgba(255,255,255,0.06)';fio(30,30,160,200,time,8,0.8);requestAnimationFrame(draw);} requestAnimationFrame(draw);
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%'});
+// REVEAL
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// TEIA DE FUNDO - pouca, balançando
+const c=document.getElementById('web'),ctx=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+function fio(x1,y1,x2,y2,t,amp,ph){ctx.beginPath();ctx.moveTo(x1,y1);const mx=(x1+x2)/2+Math.sin(t*.9+ph)*amp,my=(y1+y2)/2+Math.cos(t*.7+ph)*amp;ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke()}
+(function loop(t){ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;const time=t/1000;fio(0,0,190,230,time,6,0);fio(0,50,210,190,time,5,1.5);fio(W,0,W-70,78,time,4,2.5);fio(0,H,170,H-150,time,7,3.5);requestAnimationFrame(loop)})(0);
+
+// ===== WARP - CONSTRUÇÃO DE TEIA =====
+const warp=document.getElementById('warp'),warpCanvas=document.getElementById('warpCanvas'),wctx=warpCanvas.getContext('2d'),warpTarget=document.getElementById('warpTarget'),warpSteps=document.getElementById('warpSteps'),warpBar=document.getElementById('warpBarFill');
+let warping=false;
+function drawWeb(progress){
+  const w=warpCanvas.width=innerWidth,h=warpCanvas.height=innerHeight;wctx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,maxR=Math.hypot(w,h)/1.6;
+  // fios radiais
+  for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2;const r=maxR*progress;wctx.strokeStyle='rgba(255,255,255,'+(0.08+progress*0.22)+')';wctx.lineWidth=1;wctx.beginPath();wctx.moveTo(cx,cy);wctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);wctx.stroke();
+    // nó no fim do fio
+    wctx.fillStyle='rgba(255,255,255,'+(progress*0.8)+')';wctx.beginPath();wctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1.6,0,Math.PI*2);wctx.fill();}
+  // anéis da teia
+  for(let rI=1;rI<=5;rI++){const r=(maxR/5)*rI*progress;wctx.strokeStyle='rgba(255,255,255,'+(0.06+progress*0.14)+')';wctx.beginPath();for(let i=0;i<=32;i++){const a=(i/32)*Math.PI*2;const wob=Math.sin(a*3+rI)*6*progress;const x=cx+Math.cos(a)*(r+wob),y=cy+Math.sin(a)*(r+wob);i? wctx.lineTo(x,y):wctx.moveTo(x,y)}wctx.closePath();wctx.stroke();}
+  // centro brilhando
+  const g=wctx.createRadialGradient(cx,cy,0,cx,cy,120*progress+20);g.addColorStop(0,'rgba(255,255,255,'+(0.18*progress)+')');g.addColorStop(1,'rgba(255,255,255,0)');wctx.fillStyle=g;wctx.fillRect(cx-180,cy-180,360,360);
+}
+function warpTo(id,name){
+  if(warping) return; warping=true;
+  warpTarget.textContent=name; warp.classList.add('active');
+  const steps=['01 — Tecendo fios…','02 — Conectando nós…','03 — Abrindo '+name+'…'];
+  let p=0; const start=performance.now();
+  (function anim(now){
+    const el=now-start; p=Math.min(el/1100,1);
+    drawWeb(p); warpBar.style.width=(p*100)+'%';
+    warpSteps.textContent=steps[Math.min(Math.floor(p*3),2)];
+    if(p<1){requestAnimationFrame(anim);} else{
+      const target=document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:'auto'});
+      // dissolve: some a teia
+      let fade=1; (function out(){fade-=0.08; warp.style.opacity=fade; if(fade<=0){warp.classList.remove('active');warp.style.opacity=1;warping=false;} else requestAnimationFrame(out)})();
+    }
+  })(start);
+}
+document.querySelectorAll('[data-warp]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();warpTo(a.dataset.warp,a.dataset.name)}));
+// intro warp ao abrir
+window.addEventListener('load',()=>{warpTarget.textContent='BLAZER';warpSteps.textContent='01 — Tecendo a teia…';warp.classList.add('active');let p=0;const s=performance.now();(function a(n){p=Math.min((n-s)/900,1);drawWeb(p);warpBar.style.width=(p*100)+'%';if(p<1)requestAnimationFrame(a);else{let f=1;(function o(){f-=0.08;warp.style.opacity=f;if(f<=0){warp.classList.remove('active');warp.style.opacity=1}else requestAnimationFrame(o)})()}})(s)});
+
+// ===== MODAL SKILLS - CARDS DETALHADOS =====
+const DATA={
+luau:{tag:'CORE • 01',title:'Luau (Lua)',desc:'A linguagem que eu uso pra fazer o jogo funcionar de verdade.',what:'Luau é a linguagem oficial do Roblox, baseada em Lua. É com ela que eu crio regras, sistemas, botões, saves, lógica de combate, tudo que o jogador sente quando joga.',how:'Eu escrevo em módulos organizados, separo Cliente e Servidor, uso RemoteEvents com cuidado e deixo o código limpo pra não virar bagunça quando o projeto cresce. Nada de script gigante solto.',where:'BlackHole — lógica do buraco negro, comportamento e interação. TopBar — botões, abertura de menus, Codes e Config.',foot:['Luau','ModuleScript','RemoteEvent','Cliente / Servidor']},
+studio:{tag:'CORE • 01',title:'Roblox Studio',desc:'A ferramenta onde eu monto o jogo inteiro.',what:'Roblox Studio é onde o jogo é construído: mapa, pastas, scripts, UI, testes. É lá que eu organizo ReplicatedStorage, ServerScriptService, StarterGui e tudo mais.',how:'Eu deixo as pastas com nome certinho, separo Sistema por pastas, testo no Play e leio o Output pra caçar erro. Quando dá conflito de Draft, eu sei resolver: escolho Rascunho, valido e publico.',where:'Todos os projetos. É a base do BlackHole e do TopBar.',foot:['Explorer','Output','Play Test','Team Create']},
+gameplay:{tag:'PROGRAMAÇÃO • 02',title:'Sistemas de Gameplay',desc:'As regras que fazem o jogo ser jogo.',what:'É o sistema por trás do que o jogador faz: pegar, usar, upar, lutar, ganhar recompensa. Sem sistema, o jogo é só um mapa bonito.',how:'Eu penso primeiro no fluxo: o que o jogador faz → o que acontece → o que ele ganha. Depois eu separo em módulos: um pra dados, um pra lógica, um pra interface. Assim dá pra arrumar sem quebrar tudo.',where:'BlackHole — o que acontece quando o jogador entra na área, como o sistema reage. TopBar — o que cada botão faz quando clica.',foot:['Fluxo','Módulos','Estados','Recompensas']},
+clientserver:{tag:'PROGRAMAÇÃO • 02',title:'Lógica Cliente / Servidor',desc:'Quem faz o quê, pra não ter exploit e não travar.',what:'Cliente é o que roda no PC/celular do jogador (visual, UI, clique). Servidor é quem manda de verdade (dados, dinheiro, dano). Se deixar tudo no Cliente, qualquer um consegue roubar.',how:'UI e clique ficam no Cliente, mas a decisão fica no Servidor. Cliente pede → Servidor valida → Servidor responde. Assim o jogo fica seguro e sincronizado pra todo mundo.',where:'TopBar — clique no Cliente, ação validada no Servidor. Sistemas de jogo — dados salvos só pelo Servidor.',foot:['LocalScript','Script','RemoteEvent','Validação']},
+otimizacao:{tag:'PROGRAMAÇÃO • 02',title:'Otimização',desc:'Fazer o jogo rodar liso, sem lag e sem travar.',what:'Otimização é tirar o que pesa: loop desnecessário, script rodando toda hora, UI pesada, partícula infinita. Jogo bom é jogo que não trava no celular.',how:'Eu evito while true sem wait, uso eventos no lugar de loop, limpo conexões, e deixo UI leve. Testo no celular também, não só no PC, pra ver se não estoura.',where:'Em todos os sistemas, principalmente em UI e loops de gameplay.',foot:['Performance','Sem lag','Mobile','Eventos']},
+hud:{tag:'INTERFACE • 03',title:'UI / HUD Customizada',desc:'A cara do jogo: botões, barras, menus que o jogador vê.',what:'HUD é tudo que aparece na tela: vida, dinheiro, botões, avisos. UI customizada é quando eu desenho isso do meu jeito, não uso o padrão feio do Roblox.',how:'Eu desenho pensando em onde o dedo vai no celular e onde o mouse vai no PC. Botão grande o suficiente, texto legível, posição que não tapa o jogo nem o joystick. Tudo em ImageButton / Frame organizado.',where:'TopBar — topbar inteira customizada. BlackHole — avisos e interface do sistema.',foot:['ImageButton','Frame','HUD','Mobile + PC']},
+menus:{tag:'INTERFACE • 03',title:'Menus & HUDs',desc:'Telas que abrem, fecham e não bugam.',what:'Menu é a tela que abre quando clica: inventário, config, codes, loja. HUD é o que fica sempre na tela. Os dois precisam conversar sem travar.',how:'Eu uso um controlador único pra abrir/fechar: um menu abre, o outro fecha, botão de fechar funciona em qualquer menu. Sem menu duplicado, sem tela presa.',where:'TopBar — menus de Codes e Config. Inventário — Units / Skins / Utils.',foot:['Abrir / Fechar','Toggle','Controlador']},
+sistemasui:{tag:'INTERFACE • 03',title:'Sistemas de Interface',desc:'Não é só botão bonito, é sistema por trás do botão.',what:'Sistema de interface é a lógica da UI: quando mostra, quando esconde, o que atualiza, o que salva. Botão sem sistema é só enfeite.',how:'Eu separo visual de lógica: o visual fica no Frame, a lógica fica no módulo. Assim eu consigo trocar a cor sem quebrar o funcionamento, e arrumar o funcionamento sem refazer o visual.',where:'TopBar — sistema de botões + menus. LeaderStats, inventário e dock.',foot:['UIStroke','Controller','Estados']},
+debug:{tag:'QUALIDADE • 04',title:'Debug',desc:'Achar o erro e resolver, sem ficar chutando.',what:'Debug é investigar: ler o erro, reproduzir, achar onde quebrou e corrigir. Sem debug, o dev fica mudando coisa aleatória até piorar.',how:'Eu leio o Output com calma, vejo linha e script, testo só aquela parte e isolo o problema. Se for conflito de Draft no Team Create, eu sei: escolhe Rascunho, valida, publica.',where:'Em todo projeto, principalmente quando aparece erro no Output ou botão que não funciona.',foot:['Output','Breakpoints','Teste isolado']},
+logs:{tag:'QUALIDADE • 04',title:'Análise de Erros & Logs',desc:'Entender o que o jogo tá tentando dizer.',what:'Log é a mensagem que o Roblox deixa no Output: warn, error, print. Quem sabe ler log, resolve 10x mais rápido.',how:'Eu olho o horário, o script e a linha do erro, vejo se é Cliente ou Servidor e se é erro de código ou de pasta faltando. A partir dali eu já sei onde mexer.',where:'BlackHole, TopBar e qualquer sistema — antes de arrumar, eu leio o log.',foot:['Output','Warn / Error','Cliente / Servidor']}
+};
+const modal=document.getElementById('skillModal');
+document.querySelectorAll('[data-skill]').forEach(b=>b.addEventListener('click',()=>{
+  const d=DATA[b.dataset.skill]; if(!d) return;
+  document.getElementById('modalTag').textContent=d.tag;
+  document.getElementById('modalTitle').textContent=d.title;
+  document.getElementById('modalDesc').textContent=d.desc;
+  document.getElementById('modalWhat').textContent=d.what;
+  document.getElementById('modalHow').textContent=d.how;
+  document.getElementById('modalWhere').textContent=d.where;
+  document.getElementById('modalFoot').innerHTML=d.foot.map(f=>'<span>'+f+'</span>').join('');
+  modal.classList.add('open');
+}));
+document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 </script>
 </body>
 </html>
